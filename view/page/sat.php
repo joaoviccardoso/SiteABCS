@@ -31,8 +31,8 @@ $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
         <div class="prm-container prm-hero__grid">
             <div class="prm-hero__texto">
                 <span class="prm-badge">Emissor de Cupom Fiscal</span>
-                <h1>ABCS SAT</h1>
-                <p>O ABCS SAT é o Sistema para emissão de Cupom Fiscal. Emita e gerencie seus cupons com simplicidade e agilidade.</p>
+                <h1>ABCS NFE-e</h1>
+                <p>O ABCS NFE-e é o Sistema para emissão de Cupom Fiscal. Emita e gerencie seus cupons com simplicidade e agilidade.</p>
                 <div class="prm-hero__acoes">
                     <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
                 </div>
@@ -67,8 +67,8 @@ $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
     <section class="prm-cta">
         <div class="prm-container">
             <div class="prm-cta__box">
-                <h2>Quer o ABCS SAT em sua empresa?</h2>
-                <p>Fale com a nossa equipe e solicite uma demonstração do ABCS SAT.</p>
+                <h2>Quer o ABCS NFE-e em sua empresa?</h2>
+                <p>Fale com a nossa equipe e solicite uma demonstração do ABCS NFE-e.</p>
                 <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
             </div>
         </div>

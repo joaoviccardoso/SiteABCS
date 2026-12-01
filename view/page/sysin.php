@@ -10,7 +10,6 @@ $logo_arquivo = 'img/sistemas/sysin.png';
 $tem_logo     = file_exists($raiz . '/' . $logo_arquivo);
 
 $funcionalidades = [
-    ['fa-eye', 'Fácil visualização das suítes alugadas', 'Veja rapidamente a situação de cada suíte.'],
     ['fa-calculator', 'Cálculo automático de estadia e consumo', 'O sistema calcula estadia e consumo para você.'],
     ['fa-files-o', 'Relatórios personalizados', 'Relatórios personalizados para o seu hotel.'],
     ['fa-money', 'Tabela de preço por dia e horário', 'Defina preços por dia e por horário de check-in.'],

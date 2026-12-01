@@ -14,7 +14,7 @@
 
     <div class="erro404-acoes">
       <a href="../" class="btn-erro404 btn-erro404-primario">
-        <i class="fa fa-home" aria-hidden="true"></i> Voltar à loja
+        <i class="fa fa-home" aria-hidden="true"></i> Voltar ao início
       </a>
       <a href="javascript:history.back()" class="btn-erro404 btn-erro404-secundario">
         <i class="fa fa-arrow-left" aria-hidden="true"></i> Página anterior
