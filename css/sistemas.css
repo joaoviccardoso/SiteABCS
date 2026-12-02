@@ -73,6 +73,240 @@
 .sis-cta h2{font-size:clamp(24px,3.4vw,32px);font-weight:700;margin:0 0 12px}
 .sis-cta p{max-width:480px;margin:0 auto 28px;color:#c8d3e6;line-height:1.7}
 
+
+/* =========================================
+   DESTAQUE ABCS PAY
+========================================= */
+
+.sis-pay {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 0;
+  background:
+    radial-gradient(
+      circle at 85% 50%,
+      rgba(10, 143, 214, .12),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #f7faff 0%, #e8f2fc 100%);
+}
+
+.sis-pay::before {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  top: -180px;
+  left: -130px;
+  border-radius: 50%;
+  background: rgba(10, 111, 194, .06);
+  pointer-events: none;
+}
+
+.sis-pay__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 65px;
+  align-items: center;
+}
+
+/* Conteúdo */
+
+.sis-pay__texto {
+  max-width: 570px;
+}
+
+.sis-pay__texto .sis-badge {
+  background: #d8ebfc;
+  color: #075fa8;
+  padding: 8px 16px;
+  font-size: 12px;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.sis-pay__texto h2 {
+  color: var(--navy);
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0 0 20px;
+  max-width: 520px;
+}
+
+.sis-pay__texto > p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0 0 22px;
+}
+
+/* Lista de funcionalidades */
+
+.sis-pay__texto ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 26px 0;
+  padding: 0;
+}
+
+.sis-pay__texto ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.sis-pay__texto ul li i {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--blue);
+  font-size: 17px;
+}
+
+/* Imagem do totem */
+
+.sis-pay__img {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 440px;
+  border-radius: 24px;
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #e0effc 100%
+  );
+  box-shadow:
+    0 20px 50px rgba(11, 23, 48, .10),
+    inset 0 0 0 1px rgba(255, 255, 255, .8);
+}
+
+.sis-pay__img::before {
+  content: "ABCS PAY";
+  position: absolute;
+  top: 25px;
+  right: 28px;
+  color: rgba(10, 111, 194, .12);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.sis-pay__img img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 390px;
+  max-height: 470px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 20px rgba(11, 23, 48, .16));
+  transition: transform .35s ease;
+}
+
+.sis-pay__img:hover img {
+  transform: translateY(-6px);
+}
+
+/* Botão */
+
+.sis-pay__texto .sis-btn {
+  margin-top: 5px;
+  padding: 15px 30px;
+  box-shadow: 0 8px 20px rgba(10, 111, 194, .18);
+}
+
+.sis-pay__texto .sis-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(10, 111, 194, .24);
+}
+
+/* Responsividade */
+
+@media (max-width: 860px) {
+
+  .sis-pay {
+    padding: 65px 0;
+  }
+
+  .sis-pay__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .sis-pay__texto {
+    max-width: 100%;
+  }
+
+  .sis-pay__img {
+    min-height: 350px;
+  }
+
+  .sis-pay__img img {
+    max-height: 370px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .sis-pay {
+    padding: 50px 0;
+  }
+
+  .sis-pay__grid {
+    gap: 30px;
+  }
+
+  .sis-pay__texto h2 {
+    font-size: 28px;
+  }
+
+  .sis-pay__texto > p {
+    font-size: 14px;
+  }
+
+  .sis-pay__texto ul li {
+    font-size: 13px;
+  }
+
+  .sis-pay__img {
+    min-height: 280px;
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .sis-pay__img img {
+    max-height: 300px;
+  }
+
+  .sis-pay__texto .sis-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sis-pay__img img,
+  .sis-pay__texto .sis-btn {
+    transition: none;
+  }
+
+}
+
+
 /* responsivo */
 @media (max-width:860px){
   .sis-hero{padding:56px 0}
