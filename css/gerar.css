@@ -112,3 +112,53 @@
 }
 a.servico__btn, a.servico__btn:hover { color: #fff; text-decoration: none; }
 .servico__nota { font-size: 13px; margin: 14px 0 0; }
+
+/* Botão "Como utilizar" (abre/fecha as instruções) */
+.servico__ajudabox { margin-top: 24px; max-width: 520px; }
+
+.servico__ajudabox summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 18px;
+  border: 1px solid var(--azul);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--azul);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background .15s, color .15s;
+}
+.servico__ajudabox summary::-webkit-details-marker { display: none; }
+.servico__ajudabox summary:hover { background: rgba(21, 101, 192, .08); }
+.servico__ajudabox summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+/* setinha que gira ao abrir */
+.servico__ajudabox summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .2s;
+}
+.servico__ajudabox[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+
+.servico__ajudabox-conteudo {
+  margin-top: 14px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(15, 27, 61, .08);
+}
+.servico__ajudabox-conteudo h2 { font-size: 1.05rem; margin: 0 0 10px; color: var(--navy); }
+.servico__ajudabox-conteudo ol { margin: 0 0 18px; padding-left: 1.3em; line-height: 1.6; }
+.servico__ajudabox-conteudo p { margin: 0 0 14px; line-height: 1.6; }
+.servico__ajudabox-conteudo hr { border: 0; border-top: 1px solid #e6ebf5; margin: 0 0 16px; }
+.servico__btn--ajuda { display: inline-flex; align-items: center; text-decoration: none; }

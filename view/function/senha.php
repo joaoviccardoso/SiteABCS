@@ -1,19 +1,15 @@
 <?php
-// Contato do suporte (ajustar para o canal definitivo: WhatsApp, e-mail ou página de contato)
-$linkSuporte = 'tel:+551938661100';
+// Contato do suporte via WhatsApp (número com DDI 55 + DDD + número, sem espaços)
+$linkSuporte = 'https://wa.me/551938661100?text=' . rawurlencode('Olá! Preciso de ajuda para gerar a senha do meu sistema ABCS.');
+
+if (!function_exists('h')) {
+  function h($v) {
+    return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+  }
+}
 
 $serial = isset($_POST['serial']) ? trim($_POST['serial']) : ($serial ?? '');
 ?>
-<style>
-  .servico__passos { margin: 28px 0 0; }
-  .servico__passos h2,
-  .servico__ajuda h2 { font-size: 1.1rem; margin: 0 0 10px; }
-  .servico__passos ol { margin: 0; padding-left: 1.3em; line-height: 1.6; }
-  .servico__ajuda { margin-top: 28px; }
-  .servico__ajuda p { margin: 0 0 14px; line-height: 1.6; }
-  .servico__btn--ajuda { display: inline-block; text-decoration: none; text-align: center; }
-</style>
-
 <section class="servico" id="pagina4">
   <div class="servico__grid">
     <div class="servico__conteudo">
@@ -25,7 +21,7 @@ $serial = isset($_POST['serial']) ? trim($_POST['serial']) : ($serial ?? '');
         <label for="serial">Número de série (serial)</label>
         <input type="text" name="serial" id="serial" placeholder="Digite o serial"
                style="text-transform: uppercase;"
-               value="<?php echo htmlspecialchars($serial, ENT_QUOTES, 'UTF-8'); ?>" />
+               value="<?php echo h($serial); ?>" />
         <button class="servico__btn" type="submit">Gerar senha</button>
       </form>
 
@@ -39,22 +35,25 @@ $serial = isset($_POST['serial']) ? trim($_POST['serial']) : ($serial ?? '');
         </div>
       <?php } ?>
 
-      <div class="servico__passos">
-        <h2>Como funciona</h2>
-        <ol>
-          <!-- TODO: preencher os trechos entre colchetes antes de publicar -->
-          <li><strong>Localize o serial:</strong> [informar onde ele aparece no sistema].</li>
-          <li><strong>Digite o número:</strong> confira se está igual ao exibido.</li>
-          <li><strong>Gere a senha:</strong> clique no botão.</li>
-          <li><strong>Use no sistema:</strong> [informar em qual tela a senha deve ser digitada].</li>
-        </ol>
-      </div>
+      <details class="servico__ajudabox">
+        <summary>Como utilizar</summary>
+        <div class="servico__ajudabox-conteudo">
+          <h2>Como funciona</h2>
+          <ol>
+            <!-- TODO: preencher os trechos entre colchetes antes de publicar -->
+            <li><strong>Localize o serial:</strong> [informar onde ele aparece no sistema].</li>
+            <li><strong>Digite o número:</strong> confira se está igual ao exibido.</li>
+            <li><strong>Gere a senha:</strong> clique no botão.</li>
+            <li><strong>Use no sistema:</strong> [informar em qual tela a senha deve ser digitada].</li>
+          </ol>
 
-      <div class="servico__ajuda">
-        <h2>Precisa de ajuda?</h2>
-        <p>Não encontrou o serial ou a senha não funcionou? Fale com o nosso suporte. Tenha em mãos o nome da empresa e o sistema que você usa.</p>
-        <a class="servico__btn servico__btn--ajuda" href="<?php echo $linkSuporte; ?>">Falar com o suporte</a>
-      </div>
+          <hr />
+
+          <h2>Precisa de ajuda?</h2>
+          <p>Não encontrou o serial ou a senha não funcionou? Fale com o nosso suporte. Tenha em mãos o nome da empresa e o sistema que você usa.</p>
+          <a class="servico__btn servico__btn--ajuda" href="<?php echo h($linkSuporte); ?>" target="_blank" rel="noopener">Falar com o suporte</a>
+        </div>
+      </details>
     </div>
 
     <div class="servico__foto">

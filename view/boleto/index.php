@@ -56,10 +56,10 @@
     return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
   }
   if (isset($_GET["gerar"])) {
-    $codigo=$_GET["codbol"];
-     $idcon = mysqli_connect("186.233.16.211", "abcs_boleto", "BBLuPvK-~861", "abcs_boleto") or die( 'Erro ao conectar com o banco de dados! ' . db_error() );
+    $codigo = intval($_GET["codbol"]); // força número inteiro (evita SQL injection)
+     $idcon = mysqli_connect("186.233.16.211", "abcs_boleto", "BBLuPvK-~861", "abcs_boleto") or die( 'Erro ao conectar com o banco de dados! ' . mysqli_connect_error() );
     $idqry  = mysqli_query($idcon,"select boletoabcs.*, datediff(CURDATE(),datavenc) as atraso from boletoabcs where codigo=$codigo");
-    $reg = mysqli_fetch_array( $idqry, MYSQL_ASSOC );
+    $reg = mysqli_fetch_array( $idqry, MYSQLI_ASSOC );
     mysqli_close($idcon);
     $dias_de_prazo_para_pagamento = 0;
     $reg["juros"] = $reg["juros"]/100;
@@ -69,7 +69,7 @@
     $valorjuros   = number_format(round($reg["valorvenc"] * $reg["juros"], 4),2,'.','');
     $hoje=date("Y-m-d");
     if ($hoje>$reg["datavenc"]) {
-      $reg["valorvenc"] = $reg["valorvenc"] + $valormulta + ($valorjuros * $reg[atraso]);
+      $reg["valorvenc"] = $reg["valorvenc"] + $valormulta + ($valorjuros * $reg["atraso"]);
       $reg["datavenc"]  = $hoje;
     }
     $reg['valorvenc']             = str_replace(",", ".",$reg['valorvenc']);
@@ -122,17 +122,18 @@
     $mensagemErro = '';
     $linhas = array();
 
-    // Contato do financeiro (ajustar se existir um número/WhatsApp próprio)
-    $linkFinanceiro = '1938661100';
+    // Contato do financeiro via WhatsApp (número com DDI 55 + DDD + número, sem espaços)
+    $linkFinanceiro = 'https://wa.me/551938661100?text=' . rawurlencode('Olá! Preciso de ajuda com a 2ª via do meu boleto.');
 
     if ($op == 'l') {
-      $cnpjcpf = $_POST["edtCnpjCpf"];
+      $cnpjcpf = trim($_POST["edtCnpjCpf"]);
       if (!validaCPF($cnpjcpf) && !validaCNPJ($cnpjcpf)) {
-        $mensagemErro = (trim($cnpjcpf) == '') ? 'Digite o CPF ou CNPJ para continuar.' : 'Confira o número informado.';
+        $mensagemErro = ($cnpjcpf == '') ? 'Digite o CPF ou CNPJ para continuar.' : 'Confira o número informado.';
       } else {
-        if (trim($cnpjcpf) != '') {
+        if ($cnpjcpf != '') {
           $idcon = mysqli_connect("186.233.16.211", "abcs_boleto", "BBLuPvK-~861", "abcs_boleto") or die( 'Erro ao conectar com o banco de dados! ' . mysqli_connect_error() );
-          $idqry = mysqli_query($idcon, "select boletoabcs.*, datediff(CURDATE(),datavenc) as atraso from boletoabcs where cnpjcpfnum='$cnpjcpf'");
+          $cnpjcpfSql = mysqli_real_escape_string($idcon, $cnpjcpf); // evita SQL injection
+          $idqry = mysqli_query($idcon, "select boletoabcs.*, datediff(CURDATE(),datavenc) as atraso from boletoabcs where cnpjcpfnum='$cnpjcpfSql'");
           if (mysqli_num_rows($idqry) > 0) {
             while ($reg = mysqli_fetch_array($idqry)) {
               $hoje = date("Y-m-d");
@@ -175,16 +176,6 @@
       }
     }
 ?>
-<style>
-  .servico__passos { margin: 28px 0 0; }
-  .servico__passos h2,
-  .servico__ajuda h2 { font-size: 1.1rem; margin: 0 0 10px; }
-  .servico__passos ol { margin: 0; padding-left: 1.3em; line-height: 1.6; }
-  .servico__ajuda { margin-top: 28px; }
-  .servico__ajuda p { margin: 0 0 14px; line-height: 1.6; }
-  .servico__btn--ajuda { display: inline-block; text-decoration: none; text-align: center; }
-</style>
-
 <section class="servico" id="pagina">
   <div class="servico__grid">
     <div class="servico__conteudo">
@@ -203,21 +194,24 @@
         <p class="servico__erro" role="alert"><?php echo h($mensagemErro); ?></p>
       <?php } ?>
 
-      <div class="servico__passos">
-        <h2>Como funciona</h2>
-        <ol>
-          <li><strong>Informe o CPF ou CNPJ</strong> usado no cadastro com a ABCS.</li>
-          <li>Clique em <strong>"Consultar boletos"</strong>.</li>
-          <li><strong>Escolha o boleto</strong> pelo vencimento e pelo valor.</li>
-          <li><strong>Baixe ou imprima</strong> para fazer o pagamento.</li>
-        </ol>
-      </div>
+      <details class="servico__ajudabox">
+        <summary>Como utilizar</summary>
+        <div class="servico__ajudabox-conteudo">
+          <h2>Como funciona</h2>
+          <ol>
+            <li><strong>Informe o CPF ou CNPJ</strong> usado no cadastro com a ABCS.</li>
+            <li>Clique em <strong>"Consultar boletos"</strong>.</li>
+            <li><strong>Escolha o boleto</strong> pelo vencimento e pelo valor.</li>
+            <li><strong>Baixe ou imprima</strong> para fazer o pagamento.</li>
+          </ol>
 
-      <div class="servico__ajuda">
-        <h2>Precisa de ajuda?</h2>
-        <p>Não encontrou o boleto, ele está vencido ou há alguma informação diferente? Fale com a nossa equipe.</p>
-        <a class="servico__btn servico__btn--ajuda" href="<?php echo h($linkFinanceiro); ?>">Falar com o financeiro</a>
-      </div>
+          <hr />
+
+          <h2>Precisa de ajuda?</h2>
+          <p>Não encontrou o boleto, ele está vencido ou há alguma informação diferente? Fale com a nossa equipe.</p>
+          <a class="servico__btn servico__btn--ajuda" href="<?php echo h($linkFinanceiro); ?>" target="_blank" rel="noopener">Falar com o financeiro</a>
+        </div>
+      </details>
     </div>
 
     <div class="servico__foto">
