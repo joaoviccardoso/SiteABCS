@@ -11,7 +11,7 @@ $link_contato = 'https://wa.me/' . $whatsapp . '?text=' .
     rawurlencode('Olá! Gostaria de conhecer os sistemas da ABCS Informática.');
 
 // Configure aqui a rota do ABCS Pay quando estiver disponível.
-$link_abcs_pay = $dot . '/abcs-pay';
+$link_abcs_pay = $dot . '/pay';
 
 // Pasta física da raiz do projeto.
 $raiz = dirname(__DIR__, 2);
@@ -168,7 +168,18 @@ $sistemas = [
 
         <div class="sis-container sis-pay__grid">
 
-            <div class="sis-pay__texto" data-aos="fade-up-right">
+            <div class="sis-pay__img" data-aos="fade-up-right">
+
+                <!-- Substitua pelo arquivo da imagem do totem ABCS Pay -->
+                <img
+                    src="<?= $dot . $pastaImg ?>/TotemdePagamentoABCSPayNeon2.png"
+                    alt="Totem de autoatendimento ABCS Pay"
+                    loading="lazy"
+                >
+
+            </div>
+
+            <div class="sis-pay__texto" data-aos="fade-up-left">
 
                 <span class="sis-badge">
                     Lançamento ABCS
@@ -215,17 +226,6 @@ $sistemas = [
                 >
                     Conhecer o ABCS Pay
                 </a>
-
-            </div>
-
-            <div class="sis-pay__img" data-aos="fade-up-left">
-
-                <!-- Substitua pelo arquivo da imagem do totem ABCS Pay -->
-                <img
-                    src="<?= $dot . $pastaImg ?>/TotemdePagamentoABCSPayNeon2.png"
-                    alt="Totem de autoatendimento ABCS Pay"
-                    loading="lazy"
-                >
 
             </div>
 

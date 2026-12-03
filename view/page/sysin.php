@@ -1,21 +1,26 @@
 <?php
-// view/page/sysin.php — Página do sistema ABCS SYSIN (nav/footer vêm do layoutModel)
-// Usa o mesmo CSS do Premium (css/premium.css, escopo .prm). Só mudam textos, logo e funcionalidades.
-$dot  = isset($dot) ? $dot : '';
+// view/page/sysin.php — Página do sistema ABCS SysIn (nav/footer vêm do layoutModel)
+// Usa o mesmo CSS do Premium (css/premium.css, escopo .prm).
+$dot = isset($dot) ? $dot : '';
+
+// Caminho da imagem relativo à raiz pública do site (pasta onde fica "img/")
+$logo_rel = '/img/sistemas/sysin.png';
+
+// Raiz no disco
 $raiz = dirname(__DIR__, 2);
+
+// Caminho físico do arquivo e verificação
+$logo_arquivo = $raiz . $logo_rel;
+$tem_logo     = file_exists($logo_arquivo);
 
 $link_demo = $dot . '/contato/' . rawurlencode('Quero o SysIn em meu hotel');
 
-$logo_arquivo = 'img/sistemas/sysin.png';
-$tem_logo     = file_exists($raiz . '/' . $logo_arquivo);
-
 $funcionalidades = [
-    ['fa-calculator', 'Cálculo automático de estadia e consumo', 'O sistema calcula estadia e consumo para você.'],
-    ['fa-files-o', 'Relatórios personalizados', 'Relatórios personalizados para o seu hotel.'],
-    ['fa-money', 'Tabela de preço por dia e horário', 'Defina preços por dia e por horário de check-in.'],
-    ['fa-file-text-o', 'Emissão de Nota Fiscal Paulista', 'Emita a Nota Fiscal Paulista pelo próprio sistema.'],
-    ['fa-clock-o', 'Organização de turnos de trabalho', 'Organize os turnos da sua equipe.'],
-    ['fa-headphones', 'Suporte Remoto Especializado', 'Atendimento remoto com uma equipe especializada no sistema.'],
+    ['fa-bed', 'Ocupação', 'Veja a situação de cada quarto.'],
+    ['fa-calculator', 'Estadia e consumo', 'O sistema calcula os valores automaticamente.'],
+    ['fa-money', 'Preços', 'Defina valores por dia e horário de check-in.'],
+    ['fa-clock-o', 'Turnos', 'Organize os horários de trabalho.'],
+    ['fa-files-o', 'Relatórios', 'Use relatórios personalizados para o hotel.'],
 ];
 $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
 ?>
@@ -25,16 +30,16 @@ $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
     <section class="prm-hero">
         <div class="prm-container prm-hero__grid">
             <div class="prm-hero__texto">
-                <span class="prm-badge">Administração de Hotéis</span>
-                <h1>ABCS SYSIN</h1>
-                <p>O ABCS SysIn é o sistema completo para a gestão do seu hotel, simplificando o seu dia a dia como gestor.</p>
+                <span class="prm-badge">Sistema de gestão para hotéis</span>
+                <h1>ABCS SysIn</h1>
+                <p>O ABCS SysIn ajuda a acompanhar a ocupação, calcular os valores da hospedagem e organizar a equipe.</p>
                 <div class="prm-hero__acoes">
                     <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
                 </div>
             </div>
             <div class="prm-hero__logo">
                 <?php if ($tem_logo): ?>
-                    <img src="<?= $dot . '/' . $logo_arquivo ?>" alt="Logo ABCS SYSIN">
+                    <img src="<?= $dot . $logo_rel ?>" alt="Logo ABCS SysIn">
                 <?php else: ?>
                     <span class="prm-hero__icone"><i class="fa fa-building-o" aria-hidden="true"></i></span>
                 <?php endif; ?>
@@ -62,8 +67,8 @@ $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
     <section class="prm-cta">
         <div class="prm-container">
             <div class="prm-cta__box">
-                <h2>Quer o ABCS SYSIN em seu hotel?</h2>
-                <p>Fale com a nossa equipe e solicite uma demonstração do ABCS SYSIN.</p>
+                <h2>Quer usar o ABCS SysIn no seu hotel?</h2>
+                <p>Fale com a nossa equipe e solicite uma demonstração do ABCS SysIn.</p>
                 <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
             </div>
         </div>

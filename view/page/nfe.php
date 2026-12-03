@@ -1,25 +1,25 @@
 <?php
-// view/page/citrus.php
+// view/page/nfe.php — Página do sistema ABCS NF-e (nav/footer vêm do layoutModel)
+// Usa o mesmo CSS do Premium (css/premium.css, escopo .prm).
 $dot = isset($dot) ? $dot : '';
 
 // Caminho da imagem relativo à raiz pública do site (pasta onde fica "img/")
 $logo_rel = '/img/LogoNFeGrande.png';
 
-// Raiz no disco. Ajuste conforme a estrutura do projeto (veja as opções abaixo)
+// Raiz no disco
 $raiz = dirname(__DIR__, 2);
 
 // Caminho físico do arquivo e verificação
 $logo_arquivo = $raiz . $logo_rel;
 $tem_logo     = file_exists($logo_arquivo);
 
-$link_demo = $dot . '/contato/' . rawurlencode('Quero o NFe em minha empresa');
+$link_demo = $dot . '/contato/' . rawurlencode('Quero o NF-e em minha empresa');
 
 $funcionalidades = [
-    ['fa-file-text-o', 'Emitir Notas Fiscais', 'Emita suas notas fiscais com simplicidade e agilidade.'],
-    ['fa-files-o', 'Gerenciar Notas Fiscais emitidas', 'Acompanhe e gerencie todas as notas já emitidas.'],
-    ['fa-shopping-basket', 'Gerenciar os produtos que você vende', 'Mantenha o cadastro dos seus produtos organizado.'],
-    ['fa-users', 'Gerenciar seus clientes', 'Mantenha o cadastro dos seus clientes organizado.'],
-    ['fa-headphones', 'Suporte Remoto Especializado', 'Atendimento remoto com uma equipe especializada no sistema.'],
+    ['fa-file-text-o', 'Emissão', 'Gere suas notas pelo sistema.'],
+    ['fa-files-o', 'Notas emitidas', 'Consulte e acompanhe o histórico.'],
+    ['fa-shopping-basket', 'Produtos', 'Mantenha o cadastro do que você vende.'],
+    ['fa-users', 'Clientes', 'Organize os dados de quem compra de você.'],
 ];
 $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
 ?>
@@ -29,16 +29,16 @@ $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
     <section class="prm-hero">
         <div class="prm-container prm-hero__grid">
             <div class="prm-hero__texto">
-                <span class="prm-badge">Emissor de Nota Fiscal</span>
-                <h1>ABCS NFe</h1>
-                <p>O ABCS NFe é o Sistema para emissão de Nota Fiscal. Emita e gerencie suas notas com simplicidade e agilidade.</p>
+                <span class="prm-badge">Emissor de Nota Fiscal Eletrônica (NF-e)</span>
+                <h1>ABCS NF-e</h1>
+                <p>Emita notas e mantenha produtos e clientes cadastrados para os próximos lançamentos. Para emitir, a empresa precisa de certificado digital, e a ABCS faz a adesão e a renovação.</p>
                 <div class="prm-hero__acoes">
                     <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
                 </div>
             </div>
             <div class="prm-hero__logo">
                 <?php if ($tem_logo): ?>
-                    <img src="<?= $dot . $logo_rel ?>" alt="Logo ABCS NFe">
+                    <img src="<?= $dot . $logo_rel ?>" alt="Logo ABCS NF-e">
                 <?php else: ?>
                     <span class="prm-hero__icone"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>
                 <?php endif; ?>
@@ -66,8 +66,8 @@ $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
     <section class="prm-cta">
         <div class="prm-container">
             <div class="prm-cta__box">
-                <h2>Quer o ABCS NFe em sua empresa?</h2>
-                <p>Fale com a nossa equipe e solicite uma demonstração do ABCS NFe.</p>
+                <h2>Precisa emitir NF-e?</h2>
+                <p>Fale com a nossa equipe.</p>
                 <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
             </div>
         </div>

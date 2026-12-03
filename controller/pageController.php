@@ -66,5 +66,11 @@ class pageController{
     include "view/page/sistemas.php";
     unset($layout);
   }
+  public function pay()
+  {
+    $layout = new layoutModel('pay', 'pagamento, sistema de pagamento, abcs, sistemas', 'Pay : Soluções de Pagamento para sua Empresa');
+    include "view/page/pay.php";
+    unset($layout);
+  }
  
 }

@@ -172,6 +172,9 @@ break;*/
     case "sistemas":
         $page->sistemas();
         break;
+    case "pay":
+        $page->pay();
+        break;
 
     //Páginas de ajuda
     case "ajuda":

@@ -1,11 +1,12 @@
 <?php
-// view/page/citrus.php
+// view/page/citrus.php — Página do sistema ABCS Citrus (nav/footer vêm do layoutModel)
+// Usa o mesmo CSS do Premium (css/premium.css, escopo .prm).
 $dot = isset($dot) ? $dot : '';
 
 // Caminho da imagem relativo à raiz pública do site (pasta onde fica "img/")
 $logo_rel = '/img/LogoCitrusGrande.png';
 
-// Raiz no disco. Ajuste conforme a estrutura do projeto (veja as opções abaixo)
+// Raiz no disco
 $raiz = dirname(__DIR__, 2);
 
 // Caminho físico do arquivo e verificação
@@ -15,13 +16,12 @@ $tem_logo     = file_exists($logo_arquivo);
 $link_demo = $dot . '/contato/' . rawurlencode('Quero o Citrus em minha fazenda');
 
 $funcionalidades = [
-    ['fa-archive', 'Controle de estoque', 'Acompanhe o estoque da sua fazenda de forma organizada.'],
-    ['fa-shopping-cart', 'Gerenciador de compra e venda', 'Registre e acompanhe as compras e vendas da propriedade.'],
-    ['fa-files-o', 'Relatórios customizados', 'Relatórios personalizados para a realidade da sua fazenda.'],
-    ['fa-money', 'Gestão financeira', 'Módulo para controlar as finanças da fazenda.'],
-    ['fa-file-text-o', 'Emissão de Nota Fiscal Eletrônica', 'Emita notas fiscais eletrônicas direto do sistema.'],
-    ['fa-puzzle-piece', 'Módulos personalizados', 'Módulos pensados para as necessidades da sua fazenda.'],
-    ['fa-headphones', 'Suporte Remoto Especializado', 'Atendimento remoto com uma equipe especializada no sistema.'],
+    ['fa-archive', 'Estoque', 'Acompanhe os itens da fazenda.'],
+    ['fa-shopping-cart', 'Compras e vendas', 'Registre as movimentações da propriedade.'],
+    ['fa-money', 'Financeiro', 'Controle as finanças.'],
+    ['fa-file-text-o', 'Nota Fiscal Eletrônica', 'Emita direto do sistema.'],
+    ['fa-files-o', 'Relatórios', 'Consulte dados de acordo com a realidade da fazenda.'],
+    ['fa-puzzle-piece', 'Módulos personalizados', 'Adapte o sistema ao que a propriedade precisa.'],
 ];
 $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
 ?>
@@ -31,9 +31,9 @@ $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
     <section class="prm-hero">
         <div class="prm-container prm-hero__grid">
             <div class="prm-hero__texto">
-                <span class="prm-badge">Gestão de fazendas</span>
-                <h1>ABCS CITRUS</h1>
-                <p>O ABCS Citrus é um sistema para gestão de fazendas, com foco em citricultores.</p>
+                <span class="prm-badge">Gestão de fazendas com foco em citricultura</span>
+                <h1>ABCS Citrus</h1>
+                <p>O ABCS Citrus reúne estoque, compras, vendas e finanças, para o produtor acompanhar a administração da propriedade.</p>
                 <div class="prm-hero__acoes">
                     <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
                 </div>
@@ -68,8 +68,8 @@ $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
     <section class="prm-cta">
         <div class="prm-container">
             <div class="prm-cta__box">
-                <h2>Quer o ABCS Citrus em sua fazenda?</h2>
-                <p>Fale com a nossa equipe e solicite uma demonstração do ABCS CITRUS.</p>
+                <h2>Quer organizar a gestão da sua fazenda?</h2>
+                <p>Fale com a nossa equipe e solicite uma demonstração do ABCS Citrus.</p>
                 <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
             </div>
         </div>

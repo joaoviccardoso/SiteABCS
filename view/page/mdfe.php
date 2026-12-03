@@ -1,20 +1,25 @@
 <?php
-// view/page/mdfe.php — Página do sistema ABCS MDFe (nav/footer vêm do layoutModel)
-// Usa o mesmo CSS do Premium (css/premium.css, escopo .prm). Só mudam textos, logo e funcionalidades.
-$dot  = isset($dot) ? $dot : '';
+// view/page/mdfe.php — Página do sistema ABCS MDF-e (nav/footer vêm do layoutModel)
+// Usa o mesmo CSS do Premium (css/premium.css, escopo .prm).
+$dot = isset($dot) ? $dot : '';
+
+// Caminho da imagem relativo à raiz pública do site (pasta onde fica "img/")
+$logo_rel = '/img/sistemas/mdfe.png';
+
+// Raiz no disco
 $raiz = dirname(__DIR__, 2);
 
-$link_demo = $dot . '/contato/' . rawurlencode('Quero o MDFe em minha empresa');
+// Caminho físico do arquivo e verificação
+$logo_arquivo = $raiz . $logo_rel;
+$tem_logo     = file_exists($logo_arquivo);
 
-$logo_arquivo = 'img/sistemas/mdfe.png';
-$tem_logo     = file_exists($raiz . '/' . $logo_arquivo);
+$link_demo = $dot . '/contato/' . rawurlencode('Quero o MDF-e em minha empresa');
 
 $funcionalidades = [
-    ['fa-file-text-o', 'Emitir Manifestos de Documento Fiscal', 'Emita seus manifestos com simplicidade e agilidade.'],
-    ['fa-files-o', 'Gerenciar Manifestos emitidos', 'Acompanhe e gerencie todos os manifestos já emitidos.'],
-    ['fa-users', 'Gerenciar seus clientes', 'Mantenha o cadastro dos seus clientes organizado.'],
-    ['fa-truck', 'Gerenciar caminhões e motoristas', 'Cadastre e organize a sua frota e os seus motoristas.'],
-    ['fa-headphones', 'Suporte Remoto Especializado', 'Atendimento remoto com uma equipe especializada no sistema.'],
+    ['fa-file-text-o', 'Emissão', 'Gere os manifestos.'],
+    ['fa-files-o', 'Manifestos emitidos', 'Consulte e acompanhe o histórico.'],
+    ['fa-users', 'Clientes', 'Mantenha o cadastro organizado.'],
+    ['fa-truck', 'Caminhões e motoristas', 'Registre a frota e a equipe de transporte.'],
 ];
 $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
 ?>
@@ -24,16 +29,16 @@ $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
     <section class="prm-hero">
         <div class="prm-container prm-hero__grid">
             <div class="prm-hero__texto">
-                <span class="prm-badge">Emissão de Manifesto de Documento Fiscal</span>
-                <h1>ABCS MDFe</h1>
-                <p>O ABCS MDFe é o Sistema para emissão de Manifesto de Documento Fiscal. Emita e gerencie seus manifestos com simplicidade e agilidade.</p>
+                <span class="prm-badge">Emissor de Manifesto Eletrônico de Documentos Fiscais (MDF-e)</span>
+                <h1>ABCS MDF-e</h1>
+                <p>O manifesto reúne as informações dos documentos fiscais de uma viagem. O sistema também organiza a frota e os motoristas.</p>
                 <div class="prm-hero__acoes">
                     <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
                 </div>
             </div>
             <div class="prm-hero__logo">
                 <?php if ($tem_logo): ?>
-                    <img src="<?= $dot . '/' . $logo_arquivo ?>" alt="Logo ABCS MDFe">
+                    <img src="<?= $dot . $logo_rel ?>" alt="Logo ABCS MDF-e">
                 <?php else: ?>
                     <span class="prm-hero__icone"><i class="fa fa-list-alt" aria-hidden="true"></i></span>
                 <?php endif; ?>
@@ -61,8 +66,8 @@ $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
     <section class="prm-cta">
         <div class="prm-container">
             <div class="prm-cta__box">
-                <h2>Quer o ABCS MDFe em sua empresa?</h2>
-                <p>Fale com a nossa equipe e solicite uma demonstração do ABCS MDFe.</p>
+                <h2>Quer organizar a emissão de MDF-e?</h2>
+                <p>Fale com a nossa equipe e solicite uma demonstração do ABCS MDF-e.</p>
                 <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
             </div>
         </div>

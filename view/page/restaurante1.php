@@ -1,11 +1,12 @@
 <?php
-// view/page/citrus.php
+// view/page/restaurante1.php — Página do sistema ABCS Restaurante (nav/footer vêm do layoutModel)
+// Usa o mesmo CSS do Premium (css/premium.css, escopo .prm).
 $dot = isset($dot) ? $dot : '';
 
 // Caminho da imagem relativo à raiz pública do site (pasta onde fica "img/")
 $logo_rel = '/img/LogoRestauranteGrande.png';
 
-// Raiz no disco. Ajuste conforme a estrutura do projeto (veja as opções abaixo)
+// Raiz no disco
 $raiz = dirname(__DIR__, 2);
 
 // Caminho físico do arquivo e verificação
@@ -15,11 +16,10 @@ $tem_logo     = file_exists($logo_arquivo);
 $link_demo = $dot . '/contato/' . rawurlencode('Quero o Restaurante em meu restaurante');
 
 $funcionalidades = [
-    ['fa-th-large', 'Controle de mesas', 'Acompanhe a situação de cada mesa do seu salão.'],
-    ['fa-list-alt', 'Lançamento de pedidos', 'Registre os pedidos de forma rápida e organizada.'],
-    ['fa-shopping-basket', 'Controle de consumo', 'Acompanhe o consumo de cada mesa com facilidade.'],
-    ['fa-file-text-o', 'Emissão de cupons fiscais', 'Emita cupons fiscais de forma rápida e organizada.'],
-    ['fa-headphones', 'Suporte Remoto Especializado', 'Atendimento remoto com uma equipe especializada no sistema.'],
+    ['fa-th-large', 'Mesas', 'Veja a situação de cada mesa do salão.'],
+    ['fa-list-alt', 'Pedidos', 'Registre os pedidos de forma organizada.'],
+    ['fa-shopping-basket', 'Consumo', 'Acompanhe os itens consumidos por mesa.'],
+    ['fa-file-text-o', 'Cupons fiscais', 'Emita pelo próprio sistema.'],
 ];
 $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
 ?>
@@ -29,16 +29,16 @@ $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
     <section class="prm-hero">
         <div class="prm-container prm-hero__grid">
             <div class="prm-hero__texto">
-                <span class="prm-badge">Sistema para Restaurantes</span>
-                <h1>ABCS RESTAURANTE</h1>
-                <p>O ABCS Restaurante é o sistema para a gestão do seu restaurante. Controle mesas, pedidos e consumo com facilidade, além de emitir cupons fiscais de forma rápida e organizada.</p>
+                <span class="prm-badge">Sistema para organizar mesas, pedidos e consumo</span>
+                <h1>ABCS Restaurante</h1>
+                <p>O ABCS Restaurante ajuda a equipe a registrar o que cada mesa pede e a acompanhar o consumo até o fechamento.</p>
                 <div class="prm-hero__acoes">
                     <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
                 </div>
             </div>
             <div class="prm-hero__logo">
                 <?php if ($tem_logo): ?>
-                    <img src="<?= $dot . $logo_rel ?>" alt="Logo ABCS RESTAURANTE">
+                    <img src="<?= $dot . $logo_rel ?>" alt="Logo ABCS Restaurante">
                 <?php else: ?>
                     <span class="prm-hero__icone"><i class="fa fa-cutlery" aria-hidden="true"></i></span>
                 <?php endif; ?>
@@ -66,8 +66,8 @@ $grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
     <section class="prm-cta">
         <div class="prm-container">
             <div class="prm-cta__box">
-                <h2>Quer o ABCS Restaurante no seu restaurante?</h2>
-                <p>Fale com a nossa equipe e solicite uma demonstração do ABCS RESTAURANTE.</p>
+                <h2>Quer organizar o atendimento do seu restaurante?</h2>
+                <p>Fale com a nossa equipe e solicite uma demonstração do ABCS Restaurante.</p>
                 <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
             </div>
         </div>

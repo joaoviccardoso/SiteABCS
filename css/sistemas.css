@@ -106,6 +106,7 @@
 .sis-pay__grid {
   position: relative;
   display: grid;
+  flex-direction: row;
   grid-template-columns: 1.05fr .95fr;
   gap: 65px;
   align-items: center;

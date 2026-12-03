@@ -1,26 +1,31 @@
 <?php
 // view/page/premium.php — Página do sistema ABCS Premium (nav/footer vêm do layoutModel)
-$logo_rel     = '/img/LogoPremiumGrande.png';   // ajuste para o caminho real
-$dot  = isset($dot) ? $dot : '';
-$raiz = dirname(__DIR__, 2);
-$logo_premium = file_exists($raiz . $logo_rel);
-// Mesmo padrão das outras páginas: a mensagem vai na URL de /contato
-$link_demo   = $dot . '/contato/' . rawurlencode('Quero uma demonstração do ABCS Premium');
-$link_planos = $dot . '/contato/' . rawurlencode('Quero conhecer os planos do ABCS Premium');
+// Usa o mesmo CSS do Premium (css/premium.css, escopo .prm).
+$dot = isset($dot) ? $dot : '';
 
-$empresas = '+800'; // CONFERIR o número. Deixe '' para esconder a linha de prova social.
+// Caminho da imagem relativo à raiz pública do site (pasta onde fica "img/")
+$logo_rel = '/img/LogoPremiumGrande.png';
+
+// Raiz no disco
+$raiz = dirname(__DIR__, 2);
+
+// Caminho físico do arquivo e verificação
+$logo_arquivo = $raiz . $logo_rel;
+$tem_logo     = file_exists($logo_arquivo);
+
+$link_demo = $dot . '/contato/' . rawurlencode('Quero uma demonstração do ABCS Premium');
 
 $funcionalidades = [
-    ['fa-archive',       'Controle de estoque',          'Gestão precisa de entradas e saídas, com atualização automática de reposição e histórico completo.'],
-    ['fa-shopping-cart', 'Gestão de Compras e Vendas',   'Fluxo otimizado, do pedido de compra ao PDV final, garantindo agilidade no atendimento.'],
-    ['fa-bar-chart',     '+70 Modelos de Relatórios',    'Dados estratégicos em tempo real para decisões baseadas nos números do seu negócio.'],
-    ['fa-university',    'Gestão Financeira',            'Contas a pagar e receber, fluxo de caixa, conciliação bancária e integração fiscal.'],
-    ['fa-file-text-o',   'Emissão de NF-e',              'Processo simplificado para emitir notas fiscais eletrônicas e cupons fiscais com rapidez.'],
-    ['fa-wrench',        'Ordens de Serviço',            'Controle total da prestação de serviços: prazos, técnicos e materiais utilizados.'],
-    ['fa-envelope-o',    'Envio Automático de XML/PDF',  'Automação do envio de documentos fiscais para clientes e contabilidade, sem esforço manual.'],
-    ['fa-puzzle-piece',  'Módulos Personalizados',       'Flexibilidade para adaptar o sistema conforme as necessidades específicas do seu negócio.'],
-    ['fa-headphones',    'Suporte Especializado',        'Atendimento humanizado e técnico para garantir que sua empresa nunca pare de crescer.'],
+    ['fa-archive', 'Estoque', 'Registre entradas e saídas, com atualização automática de reposição e histórico.'],
+    ['fa-shopping-cart', 'Compras e vendas', 'Acompanhe o processo do pedido de compra à venda no caixa (PDV).'],
+    ['fa-bar-chart', 'Mais de 70 relatórios', 'Consulte informações do negócio em tempo real.'],
+    ['fa-university', 'Financeiro', 'Controle contas a pagar e a receber, fluxo de caixa e conciliação bancária.'],
+    ['fa-file-text-o', 'Notas e cupons', 'Emita documentos fiscais a partir da rotina de vendas.'],
+    ['fa-wrench', 'Ordens de serviço', 'Acompanhe prazos, técnicos e materiais.'],
+    ['fa-envelope-o', 'XML e PDF', 'O sistema envia os documentos a clientes e contabilidade.'],
+    ['fa-puzzle-piece', 'Módulos personalizados', 'Adapte o sistema às necessidades da empresa.'],
 ];
+$grid_cls = (count($funcionalidades) === 4) ? ' prm-grid--2' : '';
 ?>
 <main class="prm">
 
@@ -28,18 +33,15 @@ $funcionalidades = [
     <section class="prm-hero">
         <div class="prm-container prm-hero__grid">
             <div class="prm-hero__texto">
-                <span class="prm-badge">Gerenciador comercial</span>
-                <h1>ABCS PREMIUM</h1>
-                <p>O ABCS PREMIUM é o gerenciador comercial ideal para pequenas e médias empresas que buscam excelência operacional. Uma plataforma robusta, intuitiva e completa para transformar a gestão do seu negócio.</p>
+                <span class="prm-badge">Gerenciador comercial para pequenas e médias empresas</span>
+                <h1>ABCS Premium</h1>
+                <p>O ABCS Premium reúne vendas, estoque, finanças e emissão de notas. Com os dados no mesmo sistema, você acompanha a operação e decide com base nos números da empresa.</p>
                 <div class="prm-hero__acoes">
                     <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
                 </div>
-                <?php if ($empresas !== ''): ?>
-                    <p class="prm-prova"><i class="fa fa-check-circle" aria-hidden="true"></i> <strong><?= htmlspecialchars($empresas) ?> empresas</strong> confiam no ABCS</p>
-                <?php endif; ?>
             </div>
             <div class="prm-hero__logo">
-                <?php if ($logo_premium): ?>
+                <?php if ($tem_logo): ?>
                     <img src="<?= $dot . $logo_rel ?>" alt="Logo ABCS Premium">
                 <?php else: ?>
                     <span class="prm-hero__icone"><i class="fa fa-shopping-cart" aria-hidden="true"></i></span>
@@ -52,7 +54,7 @@ $funcionalidades = [
     <section class="prm-func" id="funcionalidades">
         <div class="prm-container">
             <h2 class="prm-titulo">Funcionalidades e Benefícios</h2>
-            <div class="prm-grid">
+            <div class="prm-grid<?= $grid_cls ?>">
                 <?php foreach ($funcionalidades as $f): ?>
                     <article class="prm-card">
                         <span class="prm-card__icone"><i class="fa <?= $f[0] ?>" aria-hidden="true"></i></span>
@@ -68,8 +70,8 @@ $funcionalidades = [
     <section class="prm-cta">
         <div class="prm-container">
             <div class="prm-cta__box">
-                <h2>Pronto para elevar o nível da sua gestão?</h2>
-                <p>Junte-se a centenas de empresas que já transformaram seus processos com o ABCS PREMIUM. Nossa equipe está pronta para te ajudar.</p>
+                <h2>Quer ver o ABCS Premium na rotina da sua empresa?</h2>
+                <p>Fale com a nossa equipe e solicite uma demonstração do ABCS Premium.</p>
                 <a class="prm-btn" href="<?= htmlspecialchars($link_demo) ?>">Solicitar demonstração</a>
             </div>
         </div>
