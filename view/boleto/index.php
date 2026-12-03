@@ -122,10 +122,13 @@
     $mensagemErro = '';
     $linhas = array();
 
+    // Contato do financeiro (ajustar se existir um número/WhatsApp próprio)
+    $linkFinanceiro = '1938661100';
+
     if ($op == 'l') {
       $cnpjcpf = $_POST["edtCnpjCpf"];
       if (!validaCPF($cnpjcpf) && !validaCNPJ($cnpjcpf)) {
-        $mensagemErro = 'CNPJ/CPF inválido!';
+        $mensagemErro = (trim($cnpjcpf) == '') ? 'Digite o CPF ou CNPJ para continuar.' : 'Confira o número informado.';
       } else {
         if (trim($cnpjcpf) != '') {
           $idcon = mysqli_connect("186.233.16.211", "abcs_boleto", "BBLuPvK-~861", "abcs_boleto") or die( 'Erro ao conectar com o banco de dados! ' . mysqli_connect_error() );
@@ -163,32 +166,58 @@
               );
             }
           } else {
-            $mensagemErro = 'NENHUM BOLETO ENCONTRADO PARA O DOCUMENTO INFORMADO!';
+            $mensagemErro = 'Não há boletos em aberto para este cadastro. Se você esperava encontrar algum, confira o número ou fale com a nossa equipe.';
           }
           mysqli_close($idcon);
         } else {
-          $mensagemErro = 'Favor informar o CNPJ ou CPF do titular do contrato.';
+          $mensagemErro = 'Digite o CPF ou CNPJ para continuar.';
         }
       }
     }
 ?>
+<style>
+  .servico__passos { margin: 28px 0 0; }
+  .servico__passos h2,
+  .servico__ajuda h2 { font-size: 1.1rem; margin: 0 0 10px; }
+  .servico__passos ol { margin: 0; padding-left: 1.3em; line-height: 1.6; }
+  .servico__ajuda { margin-top: 28px; }
+  .servico__ajuda p { margin: 0 0 14px; line-height: 1.6; }
+  .servico__btn--ajuda { display: inline-block; text-decoration: none; text-align: center; }
+</style>
+
 <section class="servico" id="pagina">
   <div class="servico__grid">
     <div class="servico__conteudo">
-      <p class="sis-badge">Soluções corporativas</p>
-      <h1>Emissão de Boleto OnLine</h1>
-      <p class="servico__texto">Informe o CNPJ ou CPF do titular do cadastro na ABCS Informática e clique no botão "Listar Boletos".</p>
+      <p class="sis-badge">Área do cliente</p>
+      <h1>2ª via de boleto</h1>
+      <p class="servico__texto">Cliente ABCS, informe o CPF ou CNPJ do titular do cadastro para consultar seus boletos.</p>
 
       <form class="servico__form" action="/boleto" method="POST">
         <input type="hidden" name="op" value="l" />
-        <label for="edtCnpjCpf">CPF ou CNPJ (somente números):</label>
-        <input type="text" name="edtCnpjCpf" id="edtCnpjCpf" inputmode="numeric" placeholder="Somente números" onkeyup="somenteNumeros(this);" value="<?php echo $cnpjcpfDigitado; ?>" />
-        <button class="servico__btn" type="submit">Listar Boletos</button>
+        <label for="edtCnpjCpf">CPF ou CNPJ do titular</label>
+        <input type="text" name="edtCnpjCpf" id="edtCnpjCpf" inputmode="numeric" placeholder="Digite somente os números" onkeyup="somenteNumeros(this);" value="<?php echo $cnpjcpfDigitado; ?>" />
+        <button class="servico__btn" type="submit">Consultar boletos</button>
       </form>
 
       <?php if ($mensagemErro != '') { ?>
         <p class="servico__erro" role="alert"><?php echo h($mensagemErro); ?></p>
       <?php } ?>
+
+      <div class="servico__passos">
+        <h2>Como funciona</h2>
+        <ol>
+          <li><strong>Informe o CPF ou CNPJ</strong> usado no cadastro com a ABCS.</li>
+          <li>Clique em <strong>"Consultar boletos"</strong>.</li>
+          <li><strong>Escolha o boleto</strong> pelo vencimento e pelo valor.</li>
+          <li><strong>Baixe ou imprima</strong> para fazer o pagamento.</li>
+        </ol>
+      </div>
+
+      <div class="servico__ajuda">
+        <h2>Precisa de ajuda?</h2>
+        <p>Não encontrou o boleto, ele está vencido ou há alguma informação diferente? Fale com a nossa equipe.</p>
+        <a class="servico__btn servico__btn--ajuda" href="<?php echo h($linkFinanceiro); ?>">Falar com o financeiro</a>
+      </div>
     </div>
 
     <div class="servico__foto">
