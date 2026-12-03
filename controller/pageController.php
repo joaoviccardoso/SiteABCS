@@ -72,5 +72,11 @@ class pageController{
     include "view/page/pay.php";
     unset($layout);
   }
+  public function privacidade()
+  {
+    $layout = new layoutModel('privacidade', 'privacidade, política de privacidade, abcs, sistemas', 'Privacidade : Nossa Política de Privacidade');
+    include "view/page/privacidade.php";
+    unset($layout);
+  }
  
 }

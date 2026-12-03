@@ -41,14 +41,14 @@ $serial = isset($_POST['serial']) ? trim($_POST['serial']) : ($serial ?? '');
           <h2>Como funciona</h2>
           <ol>
             <!-- TODO: preencher os trechos entre colchetes antes de publicar -->
-            <li><strong>Localize o serial:</strong> [informar onde ele aparece no sistema].</li>
+            <li><strong>Localize o serial:</strong> encontre o número serial exibido na tela de proteção do sistema.</li>
             <li><strong>Digite o número:</strong> confira se está igual ao exibido.</li>
             <li><strong>Gere a senha:</strong> clique no botão.</li>
-            <li><strong>Use no sistema:</strong> [informar em qual tela a senha deve ser digitada].</li>
+            <li><strong>Use no sistema:</strong> insira a senha recebida no campo indicado e clique em OK.</li>
           </ol>
 
           <figure class="servico__exemplo">
-            <img src="/img/SerialExemplo.png" alt="Exemplo da tela do sistema ABCS mostrando onde fica o número de série (serial)" loading="lazy" />
+            <img src="/img/SerialExemplo.jpeg" alt="Exemplo da tela do sistema ABCS mostrando onde fica o número de série (serial)" loading="lazy" />
             <figcaption>Exemplo: o serial aparece na tela do sistema, como mostrado acima.</figcaption>
           </figure>
 

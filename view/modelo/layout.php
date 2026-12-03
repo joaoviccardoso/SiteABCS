@@ -469,6 +469,8 @@
               <li><a href="<?php echo $linkTeamViewer; ?>" rel="noopener">Suporte remoto (TeamViewer)</a></li>
               <li><a href="<?php echo $linkAnyDesk; ?>" rel="noopener">Suporte remoto (AnyDesk)</a></li>
               <li><a href="<?php echo($dot);?>/downloads">Downloads</a></li>
+              <li><a href="<?php echo($dot);?>/privacidade">Política de Privacidade</a></li>
+              <li><a href="#" onclick="if (window.abcsConsent) { abcsConsent.open(); } return false;">Preferências de cookies</a></li>
             </ul>
           </div>
 
@@ -489,6 +491,9 @@
       </div>
     </footer>
     </div>
+
+<?php /* Aviso de cookies (LGPD): fica fora do #conteudo para aparecer assim que o preloader sair */ ?>
+<?php include __DIR__ . '/cookies.php'; ?>
 </body>
 
 </html>
@@ -498,7 +503,7 @@
   crossorigin="anonymous"></script>
 <script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/js/bootstrap.min.js" integrity="sha384-alpBpkh1PFOepccYVYDB4do5UnbKysX5WZXm3XxPqe5iKTfUKjNkCk9SaVuEZflJ"
   crossorigin="anonymous"></script>
-<!-- AOS (animações ao rolar) - hospedado localmente -->
+<!-- AOS (animações ao rolar) -->
 <script defer src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <!--<script async>
   (function (i, s, o, g, r, a, m) {

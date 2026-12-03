@@ -175,6 +175,9 @@ break;*/
     case "pay":
         $page->pay();
         break;
+    case "privacidade":
+        $page->privacidade();
+        break;
 
     //Páginas de ajuda
     case "ajuda":

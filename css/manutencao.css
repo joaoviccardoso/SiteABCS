@@ -51,6 +51,21 @@
 .mnt-cta h2{font-size:clamp(24px,3.6vw,34px);font-weight:700;margin:0 0 14px}
 .mnt-cta p{max-width:520px;margin:0 auto 28px;color:#c8d3e6;line-height:1.7}
 
+.mnt-tipos { padding: 56px 0; }
+.mnt-tipos h2 { margin-bottom: 24px; }
+.mnt-tipos__lista {
+    list-style: none; padding: 1rem; margin: 0;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+}
+.mnt-tipo { display: flex; gap: 16px; align-items: flex-start; padding: 20px; border-radius: 12px; background: #f4f7fc; }
+.mnt-tipo i { font-size: 1.6rem; color: #1a4fd8; }
+.mnt-tipo h3 { margin: 0 0 6px; }
+.mnt-tipo p { margin: 0; }
+.mnt-link { display: inline-block; margin-top: 8px; font-weight: 600; text-decoration: underline; }
+
+@media (max-width: 768px) {
+    .mnt-tipos__lista { grid-template-columns: 1fr; }
+}
 /* responsivo */
 @media (max-width:860px){
   .mnt-hero{padding:80px 0 70px}
