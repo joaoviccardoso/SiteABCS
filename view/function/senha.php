@@ -47,6 +47,11 @@ $serial = isset($_POST['serial']) ? trim($_POST['serial']) : ($serial ?? '');
             <li><strong>Use no sistema:</strong> [informar em qual tela a senha deve ser digitada].</li>
           </ol>
 
+          <figure class="servico__exemplo">
+            <img src="/img/SerialExemplo.png" alt="Exemplo da tela do sistema ABCS mostrando onde fica o número de série (serial)" loading="lazy" />
+            <figcaption>Exemplo: o serial aparece na tela do sistema, como mostrado acima.</figcaption>
+          </figure>
+
           <hr />
 
           <h2>Precisa de ajuda?</h2>

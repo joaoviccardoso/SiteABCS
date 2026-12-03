@@ -162,3 +162,14 @@ a.servico__btn, a.servico__btn:hover { color: #fff; text-decoration: none; }
 .servico__ajudabox-conteudo p { margin: 0 0 14px; line-height: 1.6; }
 .servico__ajudabox-conteudo hr { border: 0; border-top: 1px solid #e6ebf5; margin: 0 0 16px; }
 .servico__btn--ajuda { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* Imagem de exemplo do serial (dentro de "Como utilizar") */
+.servico__exemplo { margin: 0 0 18px; }
+.servico__exemplo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+.servico__exemplo figcaption { font-size: 12px; margin-top: 6px; color: var(--texto); }
