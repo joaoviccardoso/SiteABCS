@@ -319,6 +319,103 @@
   .loader-logo .logo-cor { animation: none; clip-path: inset(0 0 0 0); }
   .loader-barra span { transition: none; }
 }
+
+/* ===================== BOTÃO FLUTUANTE DO WHATSAPP ===================== */
+.whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 60px;
+  padding: 0;
+  border-radius: 60px;
+  background: #25d366;
+  color: #fff;
+  font-family: Montserrat, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 102, .28);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus {
+  color: #fff;
+  text-decoration: none;
+  background: #1ebe5b;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 102, .35);
+}
+
+.whatsapp-float:focus-visible {
+  outline: 3px solid #000066;
+  outline-offset: 3px;
+}
+
+.whatsapp-float .fa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  font-size: 34px;
+  line-height: 1;
+}
+
+/* rótulo que aparece ao passar o mouse (somente desktop) */
+.whatsapp-float-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  transition: max-width .3s ease, padding .3s ease;
+}
+
+.whatsapp-float:hover .whatsapp-float-label,
+.whatsapp-float:focus .whatsapp-float-label {
+  max-width: 140px;
+  padding-right: 22px;
+}
+
+/* anel pulsante discreto */
+.whatsapp-float::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 60px;
+  border: 2px solid #25d366;
+  animation: whatsapp-pulso 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes whatsapp-pulso {
+  0%   { transform: scale(1);   opacity: .7; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .whatsapp-float {
+    right: 16px;
+    bottom: 16px;
+    height: 56px;
+  }
+  .whatsapp-float .fa {
+    width: 56px;
+    height: 56px;
+    font-size: 32px;
+  }
+  .whatsapp-float-label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float,
+  .whatsapp-float-label { transition: none; }
+  .whatsapp-float::before { animation: none; display: none; }
+}
 </style>
 <div id="preloader_3">
   <div class="loader-logo">
@@ -490,6 +587,16 @@
         </div>
       </div>
     </footer>
+
+    <!-- Botão flutuante do WhatsApp (canto inferior direito) -->
+    <a class="whatsapp-float"
+      href="<?php echo $linkWhatsApp; ?>"
+      target="_blank"
+      rel="noopener"
+      aria-label="Falar com a ABCS pelo WhatsApp">
+        <i class="fa fa-whatsapp" aria-hidden="true"></i>
+        <span class="whatsapp-float-label">Fale conosco</span>
+    </a>
     </div>
 
 <?php /* Aviso de cookies (LGPD): fica fora do #conteudo para aparecer assim que o preloader sair */ ?>

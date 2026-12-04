@@ -144,7 +144,8 @@
 
 
 /* ==========================================================
-   home.css — seções da home: Expertise, Serviços, Por que a ABCS, CTA
+   home.css — seções da home: Experiência, Sistemas, Outros serviços,
+   Por que a ABCS, CTA
    ========================================================== */
 
 .home-sec {
@@ -196,7 +197,7 @@
     font-size: 0.78rem;
 }
 
-/* selo azul sobre as imagens (20+ anos / 100% foco) */
+/* selo azul sobre as imagens (30+ anos / 24h de suporte) */
 .sec-badge {
     position: absolute;
     right: -16px;
@@ -223,7 +224,7 @@
     opacity: 0.9;
 }
 
-/* ---------- Nossa Expertise ---------- */
+/* ---------- Nossa Experiência ---------- */
 .sec-expertise {
     background: #fff;
 }
@@ -241,7 +242,7 @@
     position: relative;
 }
 
-/* troque a imagem em img/expertise.png (a cor serve de fundo até lá) */
+/* troque a imagem em img/expertiseimg.png (a cor serve de fundo até lá) */
 .expertise-img {
     min-height: 340px;
     border-radius: 16px;
@@ -255,7 +256,7 @@
     line-height: 1.8;
 }
 
-/* ---------- Nossos Serviços ---------- */
+/* ---------- Seções de serviços (base) ---------- */
 .sec-servicos {
     background: #f1f4fc;
 }
@@ -307,12 +308,151 @@
     line-height: 1.6;
 }
 
+/* ---------- "Nossos sistemas" e "Outros serviços" ---------- */
+.sec-sub {
+    max-width: 640px;
+    margin: 0 auto 48px;
+    color: #555;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.sec-actions {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.btn-sistemas {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 8px;
+    color: #fff;
+    background: #000066;
+    font-family: Montserrat, sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.btn-sistemas:hover {
+    color: #fff;
+    background: #0000a0;
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+/* ---------- Fundo único e contínuo: "Nossos sistemas" + "Outros serviços" ---------- */
+.bg-sistemas {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle 620px at 6% 4%,   rgba(62, 198, 240, 0.20) 0, transparent 100%),
+        radial-gradient(circle 640px at 96% 38%, rgba(30, 91, 216, 0.14) 0, transparent 100%),
+        radial-gradient(circle 620px at 4% 70%,  rgba(62, 198, 240, 0.16) 0, transparent 100%),
+        radial-gradient(circle 640px at 94% 98%, rgba(30, 91, 216, 0.14) 0, transparent 100%),
+        linear-gradient(180deg, #e8effd 0%, #f1f4fc 50%, #e8effd 100%);
+}
+
+/* padrão de pontinhos único, cobrindo as duas seções */
+.bg-sistemas::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(30, 91, 216, 0.11) 1.2px, transparent 1.2px);
+    background-size: 34px 34px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 15%, transparent 68%);
+            mask-image: radial-gradient(ellipse at center, #000 15%, transparent 68%);
+    pointer-events: none;
+}
+
+/* as seções ficam transparentes para mostrar o fundo do bloco */
+.bg-sistemas .sec-servicos,
+.bg-sistemas .sec-sistemas,
+.bg-sistemas .sec-outros {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+}
+
+/* título e linha mais próximos do subtítulo */
+.sec-sistemas .sec-line {
+    margin-bottom: 20px;
+}
+
+/* ---------- Card em destaque: ABCS Pay ---------- */
+.servico-card-destaque {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 16px 48px;
+    align-items: center;
+    padding: 36px;
+    border-top: 4px solid #1e5bd8;
+}
+
+.pay-intro h3 {
+    margin: 18px 0 6px;
+}
+
+.pay-chamada {
+    margin: 0 0 10px;
+    color: #1e5bd8;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.pay-intro p {
+    margin: 0;
+}
+
+.pay-detalhes p {
+    margin: 0;
+}
+
+.pay-lista {
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.pay-lista li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: #4b5563;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.pay-lista .fa {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    border-radius: 50%;
+    color: #1e5bd8;
+    background: #e8effd;
+    font-size: 0.7rem;
+    line-height: 24px;
+    text-align: center;
+}
+
+.pay-destaque {
+    padding-top: 14px;
+    border-top: 1px solid #e5eaf5;
+    color: #0f172a !important;
+    font-size: 0.85rem !important;
+    font-weight: 600;
+    line-height: 1.6 !important;
+}
+
 /* ---------- Por que escolher a ABCS ---------- */
 .sec-porque {
     background: #fff;
 }
 
-/* troque a imagem em img/porque-abcs.jpg (a cor serve de fundo até lá) */
+/* troque a imagem em img/PorQueEscolherAABCS.png (a cor serve de fundo até lá) */
 .porque-img {
     min-height: 420px;
     border-radius: 16px;
@@ -399,6 +539,10 @@
     transform: translateY(-2px);
     box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2);
 }
+
+/* ==========================================================
+   Página 404
+   ========================================================== */
 
 #pagina404 {
   padding: 40px 15px;
@@ -538,15 +682,10 @@
   50%      { box-shadow: 0 0 0 15px rgba(23, 162, 184, 0); }
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-  .erro404 { padding: 30px 18px; }
-  .erro404-codigo { font-size: 72px; }
-  .erro404-titulo { font-size: 20px; }
-  .btn-erro404 { width: 100%; }
-}
+/* ==========================================================
+   Responsivo
+   ========================================================== */
 
-/* ---------- responsivo ---------- */
 @media (max-width: 991px) {
     .expertise-grid,
     .porque-grid {
@@ -557,6 +696,11 @@
     .servicos-grid {
         grid-template-columns: 1fr 1fr;
     }
+
+    .servico-card-destaque {
+        grid-template-columns: 1fr;
+        padding: 28px;
+    }
 }
 
 @media (max-width: 767px) {
@@ -566,6 +710,10 @@
 
     .sec-heading {
         font-size: 1.6rem;
+    }
+
+    .sec-sub {
+        margin-bottom: 32px;
     }
 
     .servicos-grid {
@@ -584,4 +732,12 @@
     .cta-box h2 {
         font-size: 1.5rem;
     }
+}
+
+/* Mobile pequeno (404) */
+@media (max-width: 480px) {
+  .erro404 { padding: 30px 18px; }
+  .erro404-codigo { font-size: 72px; }
+  .erro404-titulo { font-size: 20px; }
+  .btn-erro404 { width: 100%; }
 }

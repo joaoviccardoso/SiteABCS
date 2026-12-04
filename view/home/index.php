@@ -8,7 +8,7 @@
 
                     <div class="hero-cta">
                         <a href="sistemas" class="btn-hero btn-hero-primary">Conhecer os sistemas </a>
-                        <a href="senha" target="_blank" rel="noopener" class="btn-hero btn-hero-outline">Falar no WhatsApp</a>
+                        <a href="https://wa.me/551938661100?text=Ol%C3%A1!%20Acessei%20o%20site%20da%20ABCS%20Inform%C3%A1tica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener" class="btn-hero btn-hero-outline">Falar no WhatsApp</a>
                     </div>
                 </div>
 
@@ -19,7 +19,7 @@
         </div>
     </section>
 
-    <!-- ===================== NOSSA EXPERTISE ===================== -->
+    <!-- ===================== NOSSA EXPERIÊNCIA ===================== -->
     <section id="sobre" class="home-sec sec-expertise">
         <div class="container">
             <div class="expertise-grid">
@@ -32,7 +32,7 @@
                 </div>
 
                 <div class="expertise-text">
-                    <h2 class="sec-heading">Nossa Expertise</h2>
+                    <h2 class="sec-heading">Nossa experiência</h2>
                     <p>Há mais de 30 anos, a ABCS Informática & Sistemas ajuda empresas a simplificar a gestão e organizar a rotina. Desenvolvemos sistemas, fazemos manutenção de computadores, impressoras e equipamentos e oferecemos suporte 24 horas. Você também encontra com a gente certificado digital, antivírus, aluguel de equipamentos, cartuchos e toners.</p>
                     <a class="sec-link" href="./sobre">Conheça a empresa <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
@@ -40,36 +40,119 @@
         </div>
     </section>
 
-    <!-- ===================== NOSSOS SERVIÇOS ===================== -->
-    <section id="solucoes" class="home-sec sec-servicos">
-        <div class="container">
-            <h2 class="sec-heading text-center">Nossos Serviços</h2>
-            <span class="sec-line"></span>
+    <!-- ===== FUNDO ÚNICO: NOSSOS SISTEMAS + OUTROS SERVIÇOS ===== -->
+    <div class="bg-sistemas">
 
-            <div class="servicos-grid" data-aos="zoom-in-up">
-                <article class="servico-card" id="sistemas">
-                    <span class="servico-icon"><i class="fa fa-desktop" aria-hidden="true"></i></span>
-                    <h3>Sistemas</h3>
-                    <p>Software para gestão eficiente do seu negócio.</p>
-                    <a class="sec-link sec-link-sm" href="./sistemas">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
-                </article>
+        <!-- ===================== NOSSOS SISTEMAS ===================== -->
+        <section id="solucoes" class="home-sec sec-servicos sec-sistemas">
+            <div class="container">
+                <h2 class="sec-heading text-center">Nossos sistemas</h2>
+                <span class="sec-line"></span>
+                <p class="sec-sub">Escolha a solução de acordo com o seu negócio.</p>
 
-                <article class="servico-card" id="manutencao">
-                    <span class="servico-icon"><i class="fa fa-wrench" aria-hidden="true"></i></span>
-                    <h3>Manutenção</h3>
-                    <p>Conserto e atualização preventiva de computadores e servidores.</p>
-                    <a class="sec-link sec-link-sm" href="./manutencao">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
-                </article>
+                <div class="servicos-grid" data-aos="zoom-in-up">
+                    <article class="servico-card">
+                        <span class="servico-icon"><i class="fa fa-shopping-cart" aria-hidden="true"></i></span>
+                        <h3>Comércio e pequenas empresas</h3>
+                        <p>O ABCS Premium reúne estoque, compras, vendas, financeiro e ordens de serviço.</p>
+                    </article>
 
-                <article class="servico-card" id="suporte">
-                    <span class="servico-icon"><i class="fa fa-headphones" aria-hidden="true"></i></span>
-                    <h3>Suporte 24h</h3>
-                    <p>Assistência técnica remota para garantir suas operações.</p>
-                    <a class="sec-link sec-link-sm" href="./contato/Suporte">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
-                </article>
+                    <article class="servico-card">
+                        <span class="servico-icon"><i class="fa fa-cutlery" aria-hidden="true"></i></span>
+                        <h3>Restaurantes, bares e lanchonetes</h3>
+                        <p>O ABCS Restaurante controla mesas, pedidos e consumo.</p>
+                    </article>
+
+                    <article class="servico-card">
+                        <span class="servico-icon"><i class="fa fa-bed" aria-hidden="true"></i></span>
+                        <h3>Hotéis e motéis</h3>
+                        <p>ABCS SysIn e ABCS Mosaico acompanham a ocupação e calculam estadia e consumo.</p>
+                    </article>
+
+                    <article class="servico-card">
+                        <span class="servico-icon"><i class="fa fa-leaf" aria-hidden="true"></i></span>
+                        <h3>Fazendas e citricultores</h3>
+                        <p>O ABCS Citrus organiza estoque, compras, vendas e finanças.</p>
+                    </article>
+
+                    <article class="servico-card">
+                        <span class="servico-icon"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>
+                        <h3>Emissão de notas</h3>
+                        <p>NF-e e NFC-e.</p>
+                    </article>
+
+                    <article class="servico-card">
+                        <span class="servico-icon"><i class="fa fa-truck" aria-hidden="true"></i></span>
+                        <h3>Transportadoras</h3>
+                        <p>CT-e e MDF-e.</p>
+                    </article>
+
+                    <!-- ABCS Pay (card em destaque, ocupa a linha inteira) -->
+                    <article class="servico-card servico-card-destaque" id="abcs-pay">
+                        <div class="pay-intro">
+                            <span class="servico-icon"><i class="fa fa-credit-card" aria-hidden="true"></i></span>
+                            <h3>ABCS Pay</h3>
+                            <p class="pay-chamada">Autoatendimento para consultar e pagar contas</p>
+                            <p>No totem ABCS Pay, o cliente resolve as pendências com o seu estabelecimento de forma rápida e prática.</p>
+                        </div>
+
+                        <div class="pay-detalhes">
+                            <ul class="pay-lista">
+                                <li><i class="fa fa-check" aria-hidden="true"></i><span>Informa o CPF ou CNPJ e consulta os valores em aberto.</span></li>
+                                <li><i class="fa fa-check" aria-hidden="true"></i><span>Paga com PIX, cartão de débito ou crédito.</span></li>
+                                <li><i class="fa fa-check" aria-hidden="true"></i><span>Se preferir, imprime o boleto e paga depois, no banco ou na lotérica.</span></li>
+                            </ul>
+                            <p class="pay-destaque">O cliente ganha autonomia, o comércio amplia as formas de atendimento e o proprietário pode levar o totem a outros pontos comerciais.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="sec-actions">
+                    <a class="btn-sistemas" href="./sistemas">Ver todos os sistemas</a>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- ===================== OUTROS SERVIÇOS ===================== -->
+        <section id="outros-servicos" class="home-sec sec-servicos sec-outros">
+            <div class="container">
+                <h2 class="sec-heading text-center">Outros serviços</h2>
+                <span class="sec-line"></span>
+
+                <div class="servicos-grid" data-aos="zoom-in-up">
+                    <article class="servico-card" id="suporte">
+                        <span class="servico-icon"><i class="fa fa-headphones" aria-hidden="true"></i></span>
+                        <h3>Suporte 24h</h3>
+                        <p>Atendimento para quando sua empresa precisar.</p>
+                        <a class="sec-link sec-link-sm" href="./contato/Suporte">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+                    </article>
+
+                    <article class="servico-card" id="manutencao">
+                        <span class="servico-icon"><i class="fa fa-wrench" aria-hidden="true"></i></span>
+                        <h3>Manutenção</h3>
+                        <p>Computadores, impressoras e equipamentos.</p>
+                        <a class="sec-link sec-link-sm" href="./manutencao">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+                    </article>
+
+                    <article class="servico-card" id="seguranca">
+                        <span class="servico-icon"><i class="fa fa-shield" aria-hidden="true"></i></span>
+                        <h3>Segurança e certificado</h3>
+                        <p>Antivírus, adesão e renovação de certificado digital.</p>
+                        <a class="sec-link sec-link-sm" href="./contato">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+                    </article>
+
+                    <article class="servico-card" id="produtos">
+                        <span class="servico-icon"><i class="fa fa-print" aria-hidden="true"></i></span>
+                        <h3>Produtos e aluguel</h3>
+                        <p>Equipamentos, impressoras térmicas, totens, cartuchos e toners.</p>
+                        <a class="sec-link sec-link-sm" href="./contato">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <!-- ===== FIM DO FUNDO ÚNICO ===== -->
 
     <!-- ===================== POR QUE ESCOLHER A ABCS ===================== -->
     <section id="porque-abcs" class="home-sec sec-porque">
@@ -78,8 +161,8 @@
                 <div class="porque-media" data-aos="fade-right">
                     <div class="porque-img" role="img" aria-label="Equipe de tecnologia da ABCS"></div>
                     <div class="sec-badge">
-                        <strong>100%</strong>
-                        <span>Foco no cliente</span>
+                        <strong>24h</strong>
+                        <span>de Suporte</span>
                     </div>
                 </div>
 
@@ -89,35 +172,35 @@
                         <li>
                             <span class="porque-icon"><i class="fa fa-users" aria-hidden="true"></i></span>
                             <div>
-                                <h3>• Solução para o seu segmento</h3>
-                                <p>indicamos o sistema de acordo com a rotina do seu negócio.</p>
+                                <h3>Solução para o seu segmento</h3>
+                                <p>Indicamos o sistema de acordo com a rotina do seu negócio.</p>
                             </div>
                         </li>
                         <li>
-                            <span class="porque-icon"><i class="fa fa-cogs" aria-hidden="true"></i></span>
+                            <span class="porque-icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></span>
                             <div>
-                                <h3>• Treinamento incluído</h3>
-                                <p>sua equipe aprende a usar o que contratou.</p>
+                                <h3>Treinamento incluído</h3>
+                                <p>Sua equipe aprende a usar o que contratou.</p>
                             </div>
                         </li>
                         <li>
-                            <span class="porque-icon"><i class="fa fa-building-o" aria-hidden="true"></i></span>
+                            <span class="porque-icon"><i class="fa fa-headphones" aria-hidden="true"></i></span>
                             <div>
-                                <h3>• Suporte especializado </h3>
-                                <p>técnicos disponíveis, inclusive em regime 24 horas.</p>
+                                <h3>Suporte especializado</h3>
+                                <p>Técnicos disponíveis, inclusive em regime 24 horas.</p>
                             </div>
                         </li>
                         <li>
-                            <span class="porque-icon"><i class="fa fa-building-o" aria-hidden="true"></i></span>
+                            <span class="porque-icon"><i class="fa fa-handshake-o" aria-hidden="true"></i></span>
                             <div>
-                                <h3>• Relacionamento próximo</h3>
-                                <p>atendimento regional e acompanhamento de longo prazo.</p>
+                                <h3>Relacionamento próximo</h3>
+                                <p>Atendimento regional e acompanhamento de longo prazo.</p>
                             </div>
                         </li>
                         <li>
-                            <span class="porque-icon"><i class="fa fa-building-o" aria-hidden="true"></i></span>
+                            <span class="porque-icon"><i class="fa fa-bullhorn" aria-hidden="true"></i></span>
                             <div>
-                                <h3>• Consultoria em marketing</h3>
+                                <h3>Consultoria em marketing</h3>
                                 <p>1 hora gratuita, em parceria com a Midialogando.</p>
                             </div>
                         </li>
@@ -133,7 +216,7 @@
             <div class="cta-box">
                 <h2>Qual é a necessidade da sua empresa hoje?</h2>
                 <p>Fale com a nossa equipe e veja qual sistema ou serviço atende o seu negócio.</p>
-                <a class="btn-cta" href="./contato">Falar no WhatsApp</a>
+                <a class="btn-cta" href="https://wa.me/551938661100?text=Ol%C3%A1!%20Acessei%20o%20site%20da%20ABCS%20Inform%C3%A1tica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener">Falar no WhatsApp</a>
             </div>
         </div>
     </section>
