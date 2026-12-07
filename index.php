@@ -31,10 +31,6 @@ switch ($pagina[1]) {
     case "bolao":
         $home->bolao();
         break;
-
-    case "downloads":
-        $home->download();
-        break;
     case "bolaoabcs":
         $home->bolao();
         break;

@@ -8,7 +8,7 @@
 
     <div class="sobre-hero__foto" data-aos="fade-up-left">
       <img
-        src="/img/EscritórioABCS.png"
+        src="/img/lojaAbcs2.jpg"
         alt="Escritório da ABCS Informática & Sistemas"
       />
     </div>

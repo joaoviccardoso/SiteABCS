@@ -1,149 +1,4 @@
 /* ==========================================================
-   hero.css — seção principal da home
-   ========================================================== */
-
-.hero-background {
-    background-color: #131B2E;
-    background-image: url("../img/backgroundHero.png");
-    background-size: cover;
-    background-position: 0% 0%;
-}
-
-#gradient {
-    padding: 0px;
-    margin: 0px;
-}
-
-.hero {
-    position: relative;
-    min-height: calc(100vh - 70px);
-    display: flex;
-    align-items: center;
-    font-family: 'Montserrat', Arial, sans-serif;
-    margin-bottom: 0;
-}
-
-/* overlay escuro, mais forte do lado do texto */
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg,
-        rgba(10, 17, 35, 0.92) 0%,
-        rgba(10, 17, 35, 0.65) 55%,
-        rgba(10, 17, 35, 0.35) 100%);
-}
-
-.hero .container {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-}
-
-.hero-row {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 5rem;
-}
-
-/* o Bootstrap 3 injeta pseudo-elementos no .row que atrapalham o flex */
-.hero-row::before,
-.hero-row::after {
-    display: none;
-}
-
-.hero-title {
-    color: #fff;
-    font-weight: 700;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    line-height: 1.2;
-    margin: 0 0 20px;
-}
-
-.hero-subtitle {
-    color: #cfd8ea;
-    font-size: 0.95rem;
-    margin: 0 0 30px;
-    padding-left: 12px;
-    border-left: 3px solid #1e5bd8;
-}
-
-.hero-cta {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-}
-
-.btn-hero {
-    display: inline-block;
-    padding: 12px 28px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-}
-
-.btn-hero:hover {
-    text-decoration: none;
-    transform: translateY(-2px);
-}
-
-.btn-hero-primary {
-    color: #fff;
-    background: linear-gradient(90deg, #1e5bd8, #3ec6f0);
-}
-
-.btn-hero-primary:hover {
-    color: #fff;
-    box-shadow: 0 6px 20px rgba(62, 198, 240, 0.35);
-}
-
-.btn-hero-outline {
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    background: transparent;
-}
-
-.btn-hero-outline:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.hero-logo-wrap {
-    text-align: center;
-}
-
-.hero-logo {
-    width: 100%;
-    max-width: 420px;
-}
-
-/* tablet / mobile: empilha e centraliza */
-@media (max-width: 991px) {
-    .hero-row {
-        display: block;
-        padding: 60px 0;
-        text-align: center;
-    }
-    .hero-subtitle {
-        border-left: 0;
-        padding-left: 0;
-    }
-    .hero-cta {
-        justify-content: center;
-    }
-    .hero-logo-wrap {
-        margin-top: 40px;
-    }
-    .hero-logo {
-        max-width: 260px;
-    }
-}
-
-
-/* ==========================================================
    home.css — seções da home: Experiência, Sistemas, Outros serviços,
    Por que a ABCS, CTA
    ========================================================== */
@@ -202,6 +57,7 @@
     position: absolute;
     right: -16px;
     bottom: -20px;
+    z-index: 2;
     padding: 16px 22px;
     border-radius: 12px;
     color: #fff;
@@ -452,22 +308,55 @@
     background: #fff;
 }
 
-/* troque a imagem em img/PorQueEscolherAABCS.png (a cor serve de fundo até lá) */
-.porque-img {
-    min-height: 420px;
+/* wrapper das 5 fotos: define tamanho e formato */
+.porque-imgs {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
     border-radius: 16px;
-    background: #0f2a4a url("../img/PorQueEscolherAABCS.png") center/cover no-repeat;
+    overflow: hidden;
+    background: #0f2a4a; /* cor de fundo enquanto as fotos carregam */
+}
+
+/* cada foto fica empilhada e aparece com fade */
+.porque-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+
+.porque-img.is-active {
+    opacity: 1;
 }
 
 .porque-list {
     margin: 0;
     padding: 0;
+    list-style: none;
 }
 
 .porque-list li {
     display: flex;
     gap: 16px;
-    margin-bottom: 24px;
+    margin-bottom: 8px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    outline: none;
+    transition: background .3s ease, transform .3s ease;
+}
+
+.porque-list li.is-active {
+    background: #f1f4fc;
+    transform: translateX(6px);
+}
+
+.porque-list li:focus-visible {
+    box-shadow: 0 0 0 2px #1e5bd8;
 }
 
 .porque-icon {
@@ -671,6 +560,150 @@
   transform: translateY(-2px);
 }
 
+/* ==========================================================
+   hero.css — seção principal da home
+   ========================================================== */
+
+.hero-background {
+    background-color: #131B2E;
+    background-image: url("../img/lojaAbcs.jpg");
+    background-size: cover;
+    background-position: 0% 0%;
+}
+
+#gradient {
+    padding: 0px;
+    margin: 0px;
+}
+
+.hero {
+    position: relative;
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    font-family: 'Montserrat', Arial, sans-serif;
+    margin-bottom: 0;
+}
+
+/* overlay escuro, mais forte do lado do texto */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        rgba(10, 17, 35, 0.92) 0%,
+        rgba(10, 17, 35, 0.65) 55%,
+        rgba(10, 17, 35, 0.35) 100%);
+}
+
+.hero .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.hero-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+}
+
+/* o Bootstrap 3 injeta pseudo-elementos no .row que atrapalham o flex */
+.hero-row::before,
+.hero-row::after {
+    display: none;
+}
+
+.hero-title {
+    color: #fff;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+.hero-subtitle {
+    color: #cfd8ea;
+    font-size: 0.95rem;
+    margin: 0 0 30px;
+    padding-left: 12px;
+    border-left: 3px solid #1e5bd8;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-hero {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn-hero:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.btn-hero-primary {
+    color: #fff;
+    background: linear-gradient(90deg, #1e5bd8, #3ec6f0);
+}
+
+.btn-hero-primary:hover {
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(62, 198, 240, 0.35);
+}
+
+.btn-hero-outline {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: transparent;
+}
+
+.btn-hero-outline:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.hero-logo-wrap {
+    text-align: center;
+}
+
+.hero-logo {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* tablet / mobile: empilha e centraliza */
+@media (max-width: 991px) {
+    .hero-row {
+        display: block;
+        padding: 60px 0;
+        text-align: center;
+    }
+    .hero-subtitle {
+        border-left: 0;
+        padding-left: 0;
+    }
+    .hero-cta {
+        justify-content: center;
+    }
+    .hero-logo-wrap {
+        margin-top: 40px;
+    }
+    .hero-logo {
+        max-width: 260px;
+    }
+}
+
 /* Animações */
 @keyframes erro404-entrada {
   from { opacity: 0; transform: translateY(20px); }
@@ -703,6 +736,30 @@
     }
 }
 
+/* ---------- Hero no celular: foto em cima, texto embaixo ---------- */
+@media (max-width: 991px) {
+    .hero-background {
+        background-position: 55% center; /* 0% = esquerda, 100% = direita */
+    }
+
+    .hero {
+        align-items: flex-end; /* empurra o texto para baixo */
+    }
+
+    /* degradê vertical: foto clara em cima, escura embaixo onde fica o texto */
+    .hero::before {
+        background: linear-gradient(180deg,
+            rgba(10, 17, 35, 0.10) 0%,
+            rgba(10, 17, 35, 0.35) 35%,
+            rgba(10, 17, 35, 0.92) 70%,
+            rgba(10, 17, 35, 0.97) 100%);
+    }
+
+    .hero-row {
+        padding: 40px 0 48px;
+    }
+}
+
 @media (max-width: 767px) {
     .home-sec {
         padding: 56px 0;
@@ -724,8 +781,7 @@
         right: 12px;
     }
 
-    .expertise-img,
-    .porque-img {
+    .expertise-img {
         min-height: 260px;
     }
 

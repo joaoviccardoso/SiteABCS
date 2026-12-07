@@ -8,7 +8,7 @@ $sistemas = [
     ['citrus',  'Citrus',  'citrus'],
     ['nfe',     'NFe',     'nfe'],
     ['sysin',   'SysIn',   'sysin'],
-    ['sat',     'SAT',     'sat'],
+    ['sat',     'NFC-E',     'nfce'],
     ['cte',     'CTe',     'cte'],
     ['mdfe',    'MDFe',    'mdfe'],
 ];

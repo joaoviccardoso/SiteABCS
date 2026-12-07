@@ -13,7 +13,7 @@
                 </div>
 
                 <div class="col-md-5 hero-logo-wrap" data-aos="fade-up-left">
-                    <img class="hero-logo" src="./img/1-Logo-ABCS-Info&Sist-Branco.png" alt="ABCS Informática & Sistemas">
+                    <!--<img class="hero-logo" src="./img/1-Logo-ABCS-Info&Sist-Branco.png" alt="ABCS Informática & Sistemas">-->
                 </div>
             </div>
         </div>
@@ -159,7 +159,13 @@
         <div class="container">
             <div class="porque-grid">
                 <div class="porque-media" data-aos="fade-right">
-                    <div class="porque-img" role="img" aria-label="Equipe de tecnologia da ABCS"></div>
+                    <div class="porque-imgs" role="img" aria-label="Fotos dos diferenciais da ABCS">
+                        <div class="porque-img is-active" style="background-image:url('/img/lojaAbcs.jpg')"></div>
+                        <div class="porque-img" style="background-image:url('/img/lojaAbcs2.jpg')"></div>
+                        <div class="porque-img" style="background-image:url('/img/lojaAbcs.jpg')"></div>
+                        <div class="porque-img" style="background-image:url('/img/lojaAbcs2.jpg')"></div>
+                        <div class="porque-img" style="background-image:url('/img/lojaAbcs.jpg')"></div>
+                    </div>
                     <div class="sec-badge">
                         <strong>24h</strong>
                         <span>de Suporte</span>
@@ -169,35 +175,35 @@
                 <div class="porque-text">
                     <h2 class="sec-heading">Por que escolher a ABCS?</h2>
                     <ul class="porque-list">
-                        <li>
+                        <li class="is-active" tabindex="0">
                             <span class="porque-icon"><i class="fa fa-users" aria-hidden="true"></i></span>
                             <div>
                                 <h3>Solução para o seu segmento</h3>
                                 <p>Indicamos o sistema de acordo com a rotina do seu negócio.</p>
                             </div>
                         </li>
-                        <li>
+                        <li tabindex="0">
                             <span class="porque-icon"><i class="fa fa-graduation-cap" aria-hidden="true"></i></span>
                             <div>
                                 <h3>Treinamento incluído</h3>
                                 <p>Sua equipe aprende a usar o que contratou.</p>
                             </div>
                         </li>
-                        <li>
+                        <li tabindex="0">
                             <span class="porque-icon"><i class="fa fa-headphones" aria-hidden="true"></i></span>
                             <div>
                                 <h3>Suporte especializado</h3>
                                 <p>Técnicos disponíveis, inclusive em regime 24 horas.</p>
                             </div>
                         </li>
-                        <li>
+                        <li tabindex="0">
                             <span class="porque-icon"><i class="fa fa-handshake-o" aria-hidden="true"></i></span>
                             <div>
                                 <h3>Relacionamento próximo</h3>
                                 <p>Atendimento regional e acompanhamento de longo prazo.</p>
                             </div>
                         </li>
-                        <li>
+                        <li tabindex="0">
                             <span class="porque-icon"><i class="fa fa-bullhorn" aria-hidden="true"></i></span>
                             <div>
                                 <h3>Consultoria em marketing</h3>
@@ -209,7 +215,6 @@
             </div>
         </div>
     </section>
-
     <!-- ===================== CTA ===================== -->
     <section class="home-sec sec-cta">
         <div class="container" data-aos="zoom-in-up">

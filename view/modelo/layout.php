@@ -44,7 +44,8 @@
   <noscript id="deferred-styles">
       <link rel="stylesheet" type="text/css" href="<?php echo($dot);?>/minify "/>
     </noscript>
-    <script defer>
+
+  <script defer>
       var loadDeferredStyles = function() {
         var addStylesNode = document.getElementById("deferred-styles");
         var replacement = document.createElement("div");
@@ -67,7 +68,6 @@
       if (raf) raf(function() { window.setTimeout(loadDeferredStyles, 0); });
       else window.addEventListener('load', loadDeferredStyles);
     </script>
-  </body>
 
   <script>
     // O footer é absoluto no fim da página; sua altura vira padding-bottom do body.
@@ -227,12 +227,8 @@
 
     window.addEventListener('resize', ajustaRodape);
   </script>
-  
-  
-  
-</head>
 
-<style>
+  <style>
   #conteudo,
 #pagina {
   display: none;
@@ -416,7 +412,11 @@
   .whatsapp-float-label { transition: none; }
   .whatsapp-float::before { animation: none; display: none; }
 }
-</style>
+  </style>
+</head>
+
+<body onLoad="paginaCarregada();">
+
 <div id="preloader_3">
   <div class="loader-logo">
     <img class="logo-base" src="<?php echo($dot);?>/img/LogoAbcsAzulGrande.png" alt="">
@@ -425,8 +425,6 @@
   <div class="loader-barra"><span></span></div>
   <div class="loader-percent" id="loader-percent">5%</div>
 </div>
-
-<body onLoad="paginaCarregada();">
 
   <div id="conteudo">
 <?php
@@ -565,7 +563,6 @@
               <li><a href="<?php echo($dot);?>/ajuda">Central de ajuda</a></li>
               <li><a href="<?php echo $linkTeamViewer; ?>" rel="noopener">Suporte remoto (TeamViewer)</a></li>
               <li><a href="<?php echo $linkAnyDesk; ?>" rel="noopener">Suporte remoto (AnyDesk)</a></li>
-              <li><a href="<?php echo($dot);?>/downloads">Downloads</a></li>
               <li><a href="<?php echo($dot);?>/privacidade">Política de Privacidade</a></li>
               <li><a href="#" onclick="if (window.abcsConsent) { abcsConsent.open(); } return false;">Preferências de cookies</a></li>
             </ul>
@@ -601,9 +598,7 @@
 
 <?php /* Aviso de cookies (LGPD): fica fora do #conteudo para aparecer assim que o preloader sair */ ?>
 <?php include __DIR__ . '/cookies.php'; ?>
-</body>
 
-</html>
 <script defer src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
   crossorigin="anonymous"></script>
 <script  defer src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.3/umd/popper.min.js" integrity="sha384-vFJXuSJphROIrBnz7yo7oB41mKfc8JzQZiCq4NCceLEaO4IHwicKwpJf9c9IpFgh"
@@ -612,6 +607,60 @@
   crossorigin="anonymous"></script>
 <!-- AOS (animações ao rolar) -->
 <script defer src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<!-- ===================== CARROSSEL "POR QUE ESCOLHER A ABCS" ===================== -->
+<script>
+  /* Fica no final do body, depois de todo o HTML da página.
+     Espera o DOMContentLoaded e só roda se a seção existir (a home). */
+  document.addEventListener('DOMContentLoaded', function () {
+    var section = document.getElementById('porque-abcs');
+    if (!section) return; // outras páginas não têm essa seção
+
+    var list  = section.querySelector('.porque-list');
+    var items = section.querySelectorAll('.porque-list li');
+    var imgs  = section.querySelectorAll('.porque-img');
+    var INTERVALO = 5000; // 5 segundos
+    var current = 0;
+    var timer = null;
+
+    if (!items.length || items.length !== imgs.length) {
+      console.warn('[porque-abcs] itens (' + items.length + ') e fotos (' + imgs.length + ') em quantidades diferentes');
+    }
+
+    function show(i) {
+      current = i;
+      items.forEach(function (li, idx) { li.classList.toggle('is-active', idx === i); });
+      imgs.forEach(function (img, idx) { img.classList.toggle('is-active', idx === i); });
+    }
+
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+    }
+
+    function start() {
+      stop();
+      timer = setInterval(function () {
+        show((current + 1) % items.length);
+      }, INTERVALO);
+    }
+
+    items.forEach(function (li, i) {
+      // mouse em cima: mostra a foto e pausa a troca automática
+      li.addEventListener('mouseenter', function () { show(i); stop(); });
+      // clique/toque/teclado: mostra a foto e reinicia a contagem (funciona no celular)
+      li.addEventListener('click', function () { show(i); start(); });
+      li.addEventListener('focus', function () { show(i); start(); });
+    });
+
+    // saiu com o mouse da lista: volta a trocar sozinho
+    if (list) list.addEventListener('mouseleave', start);
+
+    show(0);
+    start();
+  });
+</script>
+
 <!--<script async>
   (function (i, s, o, g, r, a, m) {
     i['GoogleAnalyticsObject'] = r;
@@ -627,3 +676,6 @@
   ga('create', 'UA-97705397-1', 'auto');
   ga('send', 'pageview');
 </script>-->
+</body>
+
+</html>

@@ -22,12 +22,6 @@ class homeController{
     include "view/home/manutencao.php";
     unset($layout);
   }
-  
-  public function download(){
-    $layout = new layoutModel('download', 'download', '| Download de aplicativos para ajudar com seu sistema ABCS');
-    include "view/home/download.php";
-    unset($layout);
-  }
 
   public function bolao(){
     $util = new utilModel();
