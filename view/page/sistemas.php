@@ -1,4 +1,3 @@
-
 <?php
 // view/page/sistemas.php — Página "Sistemas"
 // Nav e footer são carregados pelo layoutModel.
@@ -114,7 +113,91 @@ $sistemas = [
 
 ];
 
+// Imagens do hero (trocam sozinhas, com fade).
+// Para adicionar outra foto, basta incluir mais uma linha aqui e colocar o arquivo em /img.
+// Arquivos que não existirem na pasta são ignorados automaticamente.
+$heroImagens = [
+    ['arquivo' => 'TotemdePagamentoABCSPayNeon2.png',    'alt' => 'Totem de autoatendimento ABCS Pay'],
+    ['arquivo' => 'LogoPremiumGrande.png',                 'alt' => 'Sistemas ABCS em uso'],
+    ['arquivo' => 'logoMosaico.png',                 'alt' => 'Sistemas ABCS em uso'],
+    ['arquivo' => 'logoNFe.png',                 'alt' => 'Sistemas ABCS em uso'],
+    ['arquivo' => 'logoNFCe.png',                 'alt' => 'Sistemas ABCS em uso'],
+    ['arquivo' => 'logoCTe.png',                 'alt' => 'Sistemas ABCS em uso'],
+    ['arquivo' => 'logoMDFe.png',                 'alt' => 'Sistemas ABCS em uso'],
+];
+
+$heroSlides = [];
+foreach ($heroImagens as $h) {
+    if (file_exists($raiz . $pastaImg . '/' . $h['arquivo'])) {
+        $heroSlides[] = $h;
+    }
+}
+
+// Segurança: se nenhuma existir, mantém a imagem original.
+if (empty($heroSlides)) {
+    $heroSlides[] = $heroImagens[0];
+}
+
 ?>
+
+<style>
+    /* ---------- Hero: imagens que trocam com fade ---------- */
+    .sis-hero__slides {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+    }
+
+    .sis-hero__slides .sis-hero__slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: contain; /* troque por "cover" se forem fotos que devem preencher tudo */
+        opacity: 0;
+        transition: opacity .6s ease;
+    }
+
+    .sis-hero__slides .sis-hero__slide.is-active {
+        opacity: 1;
+    }
+
+    /* Se usar "cover", descomente para arredondar e cortar nas bordas:
+    .sis-hero__slides {
+        border-radius: 16px;
+        overflow: hidden;
+    }
+    */
+
+    .sis-hero__dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    .sis-hero__dot {
+        width: 10px;
+        height: 10px;
+        padding: 0;
+        border: 0;
+        border-radius: 10px;
+        background: rgba(120, 130, 150, .5);
+        cursor: pointer;
+        transition: background .3s ease, width .3s ease;
+    }
+
+    .sis-hero__dot.is-active {
+        width: 26px;
+        background: #3ec6f0;
+    }
+
+    .sis-hero__dot:focus-visible {
+        outline: 2px solid #3ec6f0;
+        outline-offset: 3px;
+    }
+</style>
 
 <main class="sis">
 
@@ -151,10 +234,42 @@ $sistemas = [
 
             <div class="sis-hero__img" data-aos="fade-up-left">
 
-                <img
-                    src="<?= $dot . $pastaImg ?>/DashboarddeGestao.png"
-                    alt="Notebook exibindo um sistema de gestão"
-                >
+                <div class="sis-hero__slider">
+
+                    <div class="sis-hero__slides">
+
+                        <?php foreach ($heroSlides as $i => $h): ?>
+
+                            <img
+                                class="sis-hero__slide<?= $i === 0 ? ' is-active' : '' ?>"
+                                src="<?= $dot . $pastaImg . '/' . htmlspecialchars($h['arquivo']) ?>"
+                                alt="<?= htmlspecialchars($h['alt']) ?>"
+                                <?= $i === 0 ? '' : 'loading="lazy"' ?>
+                            >
+
+                        <?php endforeach; ?>
+
+                    </div>
+
+                    <?php if (count($heroSlides) > 1): ?>
+
+                        <div class="sis-hero__dots">
+
+                            <?php foreach ($heroSlides as $i => $h): ?>
+
+                                <button
+                                    type="button"
+                                    class="sis-hero__dot<?= $i === 0 ? ' is-active' : '' ?>"
+                                    aria-label="Mostrar imagem <?= $i + 1 ?>"
+                                ></button>
+
+                            <?php endforeach; ?>
+
+                        </div>
+
+                    <?php endif; ?>
+
+                </div>
 
             </div>
 
@@ -372,3 +487,47 @@ $sistemas = [
     </section>
 
 </main>
+
+<script>
+    /* Troca automática das imagens do hero (a cada 5 segundos, com fade) */
+    document.addEventListener('DOMContentLoaded', function () {
+        var slider = document.querySelector('.sis-hero__slider');
+        if (!slider) return;
+
+        var slides = slider.querySelectorAll('.sis-hero__slide');
+        var dots   = slider.querySelectorAll('.sis-hero__dot');
+        if (slides.length < 2) return; // com uma imagem só, não há o que trocar
+
+        var INTERVALO = 4000; // 4 segundos
+        var current = 0;
+        var timer = null;
+
+        function show(i) {
+            current = i;
+            slides.forEach(function (img, idx) {
+                img.classList.toggle('is-active', idx === i);
+                img.setAttribute('aria-hidden', idx === i ? 'false' : 'true');
+            });
+            dots.forEach(function (d, idx) { d.classList.toggle('is-active', idx === i); });
+        }
+
+        function stop() {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        function start() {
+            stop();
+            timer = setInterval(function () {
+                show((current + 1) % slides.length);
+            }, INTERVALO);
+        }
+
+        dots.forEach(function (d, i) {
+            d.addEventListener('click', function () { show(i); start(); });
+        });
+
+        show(0);
+        start();
+    });
+</script>

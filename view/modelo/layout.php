@@ -579,7 +579,7 @@
         </div>
 
         <div class="footer-bottom">
-          <p>&copy; <?php echo date("Y"); ?> ABCS Informática. Todos os direitos reservados.</p>
+          <p><span id="egg-copy">&copy;</span> <?php echo date("Y"); ?> ABCS Informática. Todos os direitos reservados.</p>
           <p>CNPJ: 00.246.242/0001-60 &middot; I.E.: 270.011.138.115</p>
         </div>
       </div>
@@ -598,6 +598,7 @@
 
 <?php /* Aviso de cookies (LGPD): fica fora do #conteudo para aparecer assim que o preloader sair */ ?>
 <?php include __DIR__ . '/cookies.php'; ?>
+<?php include __DIR__ . '/easter-egg.php'; ?>
 
 <script defer src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
   crossorigin="anonymous"></script>
