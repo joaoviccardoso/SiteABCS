@@ -1,19 +1,13 @@
 <div id='pagina1'>
-    <section id="gradient" class="hero-background hero">
+    <section id="gradient">
         <div class="container">
-            <div class="hero-row">
-                <div class="col-md-7 hero-content" data-aos="fade-up-right">
-                    <h1 class="hero-title">Sistemas, suporte e equipamentos para empresas em Conchal e região</h1>
-                    <p class="hero-subtitle">ABCS Informática: tecnologia que faz sua empresa crescer.</p>
+            <div class="hero-content" data-aos="fade-up">
+                <h1 class="hero-title">Sistemas, suporte e equipamentos para empresas em Conchal e região</h1>
+                <p class="hero-subtitle">ABCS Informática: tecnologia que faz sua empresa crescer.</p>
 
-                    <div class="hero-cta">
-                        <a href="sistemas" class="btn-hero btn-hero-primary">Conhecer os sistemas </a>
-                        <a href="https://wa.me/551938661100?text=Ol%C3%A1!%20Acessei%20o%20site%20da%20ABCS%20Inform%C3%A1tica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener" class="btn-hero btn-hero-outline">Falar no WhatsApp</a>
-                    </div>
-                </div>
-
-                <div class="col-md-5 hero-logo-wrap" data-aos="fade-up-left">
-                    <!--<img class="hero-logo" src="./img/1-Logo-ABCS-Info&Sist-Branco.png" alt="ABCS Informática & Sistemas">-->
+                <div class="hero-cta">
+                    <a href="sistemas" class="btn-hero btn-hero-primary">Conhecer os sistemas</a>
+                    <a href="https://wa.me/551938661100?text=Ol%C3%A1!%20Acessei%20o%20site%20da%20ABCS%20Inform%C3%A1tica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener" class="btn-hero btn-hero-outline">Falar no WhatsApp</a>
                 </div>
             </div>
         </div>

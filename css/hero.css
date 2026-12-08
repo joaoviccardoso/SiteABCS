@@ -1,799 +1,184 @@
-/* ==========================================================
-   home.css — seções da home: Experiência, Sistemas, Outros serviços,
-   Por que a ABCS, CTA
-   ========================================================== */
+/* home.css — Banner, Experiência, Sistemas, Outros serviços, Por que a ABCS, CTA e 404 */
 
-.home-sec {
-    padding: 80px 0;
-    color: #1f2937;
-    font-family: 'Montserrat', Arial, sans-serif;
-}
+.home-sec { padding: 80px 0; color: #1f2937; font-family: 'Montserrat', Arial, sans-serif; }
+.sec-heading { margin: 0 0 20px; color: #0f172a; font-family: inherit; font-size: 1.9rem; font-weight: 700; line-height: 1.25; }
+.sec-line { display: block; width: 56px; height: 4px; margin: 0 auto 48px; border-radius: 4px; background: #1e5bd8; }
+.sec-link { color: #1e5bd8; font-size: .85rem; font-weight: 600; text-decoration: none; }
+.sec-link:hover { color: #1646a8; text-decoration: none; }
+.sec-link .fa { margin-left: 6px; transition: transform .2s; }
+.sec-link:hover .fa { transform: translateX(4px); }
+.sec-link-sm { font-size: .78rem; }
 
-.sec-heading {
-    margin: 0 0 20px;
-    color: #0f172a;
-    font-family: inherit;
-    font-size: 1.9rem;
-    font-weight: 700;
-    line-height: 1.25;
-}
+/* selo azul sobre as imagens */
+.sec-badge { position: absolute; right: -16px; bottom: -20px; z-index: 2; padding: 16px 22px; border-radius: 12px; color: #fff; background: #1e5bd8; box-shadow: 0 10px 24px rgba(30,91,216,.3); text-align: left; }
+.sec-badge strong { display: block; font-size: 1.9rem; font-weight: 700; line-height: 1; }
+.sec-badge span { display: block; margin-top: 4px; font-size: .7rem; opacity: .9; }
 
-.sec-line {
-    display: block;
-    width: 56px;
-    height: 4px;
-    margin: 0 auto 48px;
-    border-radius: 4px;
-    background: #1e5bd8;
-}
+/* ---------- Nossa experiência ---------- */
+.sec-expertise { background: #fff; }
+.expertise-grid, .porque-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.expertise-media, .porque-media { position: relative; }
+.expertise-img { min-height: 340px; border-radius: 16px; background: #d9e2e1 url("../img/expertiseimg.png") center/cover no-repeat; }
+.expertise-text p { margin: 0 0 20px; color: #4b5563; font-size: .95rem; line-height: 1.8; }
 
-.sec-link {
-    color: #1e5bd8;
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-decoration: none;
-}
+/* ---------- Serviços ---------- */
+.sec-servicos { background: #f1f4fc; }
+.servicos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.servico-card { padding: 28px; border-radius: 14px; background: #fff; box-shadow: 0 4px 18px rgba(15,23,42,.06); transition: transform .2s, box-shadow .2s; }
+.servico-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(15,23,42,.1); }
+.servico-icon, .porque-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; color: #1e5bd8; background: #e8effd; font-size: 1.1rem; }
+.servico-card h3 { margin: 18px 0 8px; color: #0f172a; font-family: inherit; font-size: 1.05rem; font-weight: 700; }
+.servico-card p { margin: 0 0 16px; color: #6b7280; font-size: .85rem; line-height: 1.6; }
+.sec-sub { max-width: 640px; margin: 0 auto 48px; color: #555; text-align: center; line-height: 1.6; }
+.sec-actions { margin-top: 40px; text-align: center; }
+.btn-sistemas { display: inline-block; padding: 14px 32px; border-radius: 8px; color: #fff; background: #000066; font-family: Montserrat, sans-serif; font-weight: 600; text-decoration: none; transition: background .2s, transform .2s; }
+.btn-sistemas:hover { color: #fff; background: #0000a0; text-decoration: none; transform: translateY(-2px); }
 
-.sec-link:hover {
-    color: #1646a8;
-    text-decoration: none;
-}
-
-.sec-link .fa {
-    margin-left: 6px;
-    transition: transform 0.2s;
-}
-
-.sec-link:hover .fa {
-    transform: translateX(4px);
-}
-
-.sec-link-sm {
-    font-size: 0.78rem;
-}
-
-/* selo azul sobre as imagens (30+ anos / 24h de suporte) */
-.sec-badge {
-    position: absolute;
-    right: -16px;
-    bottom: -20px;
-    z-index: 2;
-    padding: 16px 22px;
-    border-radius: 12px;
-    color: #fff;
-    background: #1e5bd8;
-    box-shadow: 0 10px 24px rgba(30, 91, 216, 0.3);
-    text-align: left;
-}
-
-.sec-badge strong {
-    display: block;
-    font-size: 1.9rem;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.sec-badge span {
-    display: block;
-    margin-top: 4px;
-    font-size: 0.7rem;
-    opacity: 0.9;
-}
-
-/* ---------- Nossa Experiência ---------- */
-.sec-expertise {
-    background: #fff;
-}
-
-.expertise-grid,
-.porque-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 64px;
-    align-items: center;
-}
-
-.expertise-media,
-.porque-media {
-    position: relative;
-}
-
-/* troque a imagem em img/expertiseimg.png (a cor serve de fundo até lá) */
-.expertise-img {
-    min-height: 340px;
-    border-radius: 16px;
-    background: #d9e2e1 url("../img/expertiseimg.png") center/cover no-repeat;
-}
-
-.expertise-text p {
-    margin: 0 0 20px;
-    color: #4b5563;
-    font-size: 0.95rem;
-    line-height: 1.8;
-}
-
-/* ---------- Seções de serviços (base) ---------- */
-.sec-servicos {
-    background: #f1f4fc;
-}
-
-.servicos-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.servico-card {
-    padding: 28px;
-    border-radius: 14px;
-    background: #fff;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.servico-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
-}
-
-.servico-icon,
-.porque-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    color: #1e5bd8;
-    background: #e8effd;
-    font-size: 1.1rem;
-}
-
-.servico-card h3 {
-    margin: 18px 0 8px;
-    color: #0f172a;
-    font-family: inherit;
-    font-size: 1.05rem;
-    font-weight: 700;
-}
-
-.servico-card p {
-    margin: 0 0 16px;
-    color: #6b7280;
-    font-size: 0.85rem;
-    line-height: 1.6;
-}
-
-/* ---------- "Nossos sistemas" e "Outros serviços" ---------- */
-.sec-sub {
-    max-width: 640px;
-    margin: 0 auto 48px;
-    color: #555;
-    text-align: center;
-    line-height: 1.6;
-}
-
-.sec-actions {
-    margin-top: 40px;
-    text-align: center;
-}
-
-.btn-sistemas {
-    display: inline-block;
-    padding: 14px 32px;
-    border-radius: 8px;
-    color: #fff;
-    background: #000066;
-    font-family: Montserrat, sans-serif;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background .2s ease, transform .2s ease;
-}
-
-.btn-sistemas:hover {
-    color: #fff;
-    background: #0000a0;
-    text-decoration: none;
-    transform: translateY(-2px);
-}
-
-/* ---------- Fundo único e contínuo: "Nossos sistemas" + "Outros serviços" ---------- */
+/* fundo contínuo: sistemas + outros serviços */
 .bg-sistemas {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(circle 620px at 6% 4%,   rgba(62, 198, 240, 0.20) 0, transparent 100%),
-        radial-gradient(circle 640px at 96% 38%, rgba(30, 91, 216, 0.14) 0, transparent 100%),
-        radial-gradient(circle 620px at 4% 70%,  rgba(62, 198, 240, 0.16) 0, transparent 100%),
-        radial-gradient(circle 640px at 94% 98%, rgba(30, 91, 216, 0.14) 0, transparent 100%),
+        radial-gradient(circle 620px at 6% 4%, rgba(62,198,240,.20) 0, transparent 100%),
+        radial-gradient(circle 640px at 96% 38%, rgba(30,91,216,.14) 0, transparent 100%),
+        radial-gradient(circle 620px at 4% 70%, rgba(62,198,240,.16) 0, transparent 100%),
+        radial-gradient(circle 640px at 94% 98%, rgba(30,91,216,.14) 0, transparent 100%),
         linear-gradient(180deg, #e8effd 0%, #f1f4fc 50%, #e8effd 100%);
 }
-
-/* padrão de pontinhos único, cobrindo as duas seções */
 .bg-sistemas::before {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(30, 91, 216, 0.11) 1.2px, transparent 1.2px);
+    background-image: radial-gradient(rgba(30,91,216,.11) 1.2px, transparent 1.2px);
     background-size: 34px 34px;
     -webkit-mask-image: radial-gradient(ellipse at center, #000 15%, transparent 68%);
-            mask-image: radial-gradient(ellipse at center, #000 15%, transparent 68%);
+    mask-image: radial-gradient(ellipse at center, #000 15%, transparent 68%);
     pointer-events: none;
 }
+.bg-sistemas .sec-servicos, .bg-sistemas .sec-sistemas, .bg-sistemas .sec-outros { position: relative; z-index: 1; background: transparent; }
+.sec-sistemas .sec-line { margin-bottom: 20px; }
 
-/* as seções ficam transparentes para mostrar o fundo do bloco */
-.bg-sistemas .sec-servicos,
-.bg-sistemas .sec-sistemas,
-.bg-sistemas .sec-outros {
-    position: relative;
-    z-index: 1;
-    background: transparent;
-}
+/* ---------- ABCS Pay ---------- */
+.servico-card-destaque { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px 48px; align-items: center; padding: 36px; border-top: 4px solid #1e5bd8; }
+.pay-intro h3 { margin: 18px 0 6px; }
+.pay-chamada { margin: 0 0 10px; color: #1e5bd8; font-size: .9rem; font-weight: 600; }
+.pay-intro p, .pay-detalhes p { margin: 0; }
+.pay-lista { margin: 0 0 16px; padding: 0; list-style: none; }
+.pay-lista li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; color: #4b5563; font-size: .88rem; line-height: 1.6; }
+.pay-lista .fa { flex: 0 0 24px; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; color: #1e5bd8; background: #e8effd; font-size: .7rem; line-height: 24px; text-align: center; }
+.pay-destaque { padding-top: 14px; border-top: 1px solid #e5eaf5; color: #0f172a !important; font-size: .85rem !important; font-weight: 600; line-height: 1.6 !important; }
 
-/* título e linha mais próximos do subtítulo */
-.sec-sistemas .sec-line {
-    margin-bottom: 20px;
-}
-
-/* ---------- Card em destaque: ABCS Pay ---------- */
-.servico-card-destaque {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 16px 48px;
-    align-items: center;
-    padding: 36px;
-    border-top: 4px solid #1e5bd8;
-}
-
-.pay-intro h3 {
-    margin: 18px 0 6px;
-}
-
-.pay-chamada {
-    margin: 0 0 10px;
-    color: #1e5bd8;
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-.pay-intro p {
-    margin: 0;
-}
-
-.pay-detalhes p {
-    margin: 0;
-}
-
-.pay-lista {
-    margin: 0 0 16px;
-    padding: 0;
-    list-style: none;
-}
-
-.pay-lista li {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 12px;
-    color: #4b5563;
-    font-size: 0.88rem;
-    line-height: 1.6;
-}
-
-.pay-lista .fa {
-    flex: 0 0 24px;
-    width: 24px;
-    height: 24px;
-    margin-top: 1px;
-    border-radius: 50%;
-    color: #1e5bd8;
-    background: #e8effd;
-    font-size: 0.7rem;
-    line-height: 24px;
-    text-align: center;
-}
-
-.pay-destaque {
-    padding-top: 14px;
-    border-top: 1px solid #e5eaf5;
-    color: #0f172a !important;
-    font-size: 0.85rem !important;
-    font-weight: 600;
-    line-height: 1.6 !important;
-}
-
-/* ---------- Por que escolher a ABCS ---------- */
-.sec-porque {
-    background: #fff;
-}
-
-/* wrapper das 5 fotos: define tamanho e formato */
-.porque-imgs {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 16px;
-    overflow: hidden;
-    background: #0f2a4a; /* cor de fundo enquanto as fotos carregam */
-}
-
-/* cada foto fica empilhada e aparece com fade */
-.porque-img {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    opacity: 0;
-    transition: opacity .6s ease;
-}
-
-.porque-img.is-active {
-    opacity: 1;
-}
-
-.porque-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.porque-list li {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 8px;
-    padding: 14px 16px;
-    border-radius: 12px;
-    cursor: pointer;
-    outline: none;
-    transition: background .3s ease, transform .3s ease;
-}
-
-.porque-list li.is-active {
-    background: #f1f4fc;
-    transform: translateX(6px);
-}
-
-.porque-list li:focus-visible {
-    box-shadow: 0 0 0 2px #1e5bd8;
-}
-
-.porque-icon {
-    flex: 0 0 44px;
-}
-
-.porque-list h3 {
-    margin: 0 0 6px;
-    color: #0f172a;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 700;
-}
-
-.porque-list p {
-    margin: 0;
-    color: #6b7280;
-    font-size: 0.85rem;
-    line-height: 1.7;
-}
+/* ---------- Por que a ABCS ---------- */
+.sec-porque { background: #fff; }
+.porque-imgs { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #0f2a4a; }
+.porque-img { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0; transition: opacity .6s; }
+.porque-img.is-active { opacity: 1; }
+.porque-list { margin: 0; padding: 0; list-style: none; }
+.porque-list li { display: flex; gap: 16px; margin-bottom: 8px; padding: 14px 16px; border-radius: 12px; cursor: pointer; outline: none; transition: background .3s, transform .3s; }
+.porque-list li.is-active { background: #f1f4fc; transform: translateX(6px); }
+.porque-list li:focus-visible { box-shadow: 0 0 0 2px #1e5bd8; }
+.porque-icon { flex: 0 0 44px; }
+.porque-list h3 { margin: 0 0 6px; color: #0f172a; font-family: inherit; font-size: 1rem; font-weight: 700; }
+.porque-list p { margin: 0; color: #6b7280; font-size: .85rem; line-height: 1.7; }
 
 /* ---------- CTA ---------- */
-.sec-cta {
-    padding: 40px 0 80px;
-    background: #fff;
-}
+.sec-cta { padding: 40px 0 80px; background: #fff; }
+.cta-box { padding: 64px 24px; border-radius: 24px; color: #fff; background: linear-gradient(135deg, #1e5bd8, #3ec6f0); box-shadow: 0 20px 40px rgba(30,91,216,.25); text-align: center; }
+.cta-box h2 { margin: 0 0 14px; color: #fff; font-family: inherit; font-size: 2rem; font-weight: 700; }
+.cta-box p { max-width: 520px; margin: 0 auto 28px; color: rgba(255,255,255,.9); font-size: .95rem; line-height: 1.7; }
+.btn-cta { display: inline-block; padding: 13px 32px; border-radius: 8px; color: #1e5bd8; background: #fff; font-size: .9rem; font-weight: 600; text-decoration: none; box-shadow: 0 6px 16px rgba(15,23,42,.15); transition: transform .2s, box-shadow .2s; }
+.btn-cta:hover { color: #1646a8; text-decoration: none; transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15,23,42,.2); }
 
-.cta-box {
-    padding: 64px 24px;
-    border-radius: 24px;
-    color: #fff;
-    background: linear-gradient(135deg, #1e5bd8 0%, #3ec6f0 100%);
-    box-shadow: 0 20px 40px rgba(30, 91, 216, 0.25);
-    text-align: center;
-}
-
-.cta-box h2 {
-    margin: 0 0 14px;
-    color: #fff;
-    font-family: inherit;
-    font-size: 2rem;
-    font-weight: 700;
-}
-
-.cta-box p {
-    max-width: 520px;
-    margin: 0 auto 28px;
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 0.95rem;
-    line-height: 1.7;
-}
-
-.btn-cta {
-    display: inline-block;
-    padding: 13px 32px;
-    border-radius: 8px;
-    color: #1e5bd8;
-    background: #fff;
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.btn-cta:hover {
-    color: #1646a8;
-    text-decoration: none;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2);
-}
-
-/* ==========================================================
-   Página 404
-   ========================================================== */
-
-#pagina404 {
-  padding: 40px 15px;
-}
-
-.erro404 {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 45px 30px 40px;
-  background: #fff;
-  border-top: 6px solid #17a2b8; /* cor do bg-info */
-  border-radius: 8px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
-  animation: erro404-entrada 0.5s ease-out;
-}
-
-.erro404-icone {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 10px;
-  line-height: 80px;
-  font-size: 42px;
-  color: #fff;
-  background: #17a2b8;
-  border-radius: 50%;
-  animation: erro404-pulso 2.5s ease-in-out infinite;
-}
-
-.erro404-codigo {
-  margin: 10px 0 0;
-  font-size: 96px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 4px;
-  color: #17a2b8;
-}
-
-.erro404-titulo {
-  margin: 10px 0 15px;
-  font-size: 24px;
-  font-weight: 600;
-  color: #333;
-}
-
-.erro404-texto {
-  margin-bottom: 25px;
-  font-size: 16px;
-  color: #6c757d;
-}
-
-/* Busca */
-.erro404-busca {
-  display: flex;
-  max-width: 420px;
-  margin: 0 auto 25px;
-  border: 2px solid #17a2b8;
-  border-radius: 50px;
-  overflow: hidden;
-}
-
-.erro404-busca input {
-  flex: 1;
-  padding: 10px 18px;
-  border: 0;
-  outline: none;
-  font-size: 15px;
-}
-
-.erro404-busca button {
-  padding: 0 20px;
-  border: 0;
-  cursor: pointer;
-  color: #fff;
-  background: #17a2b8;
-  transition: background 0.2s;
-}
-
-.erro404-busca button:hover {
-  background: #117a8b;
-}
-
-/* Botões */
-.erro404-acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-}
-
-.btn-erro404 {
-  display: inline-block;
-  padding: 11px 24px;
-  font-weight: 600;
-  text-decoration: none !important;
-  border-radius: 50px;
-  transition: all 0.2s ease;
-}
-
-.btn-erro404 i {
-  margin-right: 6px;
-}
-
-.btn-erro404-primario {
-  color: #fff;
-  background: #17a2b8;
-  border: 2px solid #17a2b8;
-}
-
-.btn-erro404-primario:hover {
-  color: #fff;
-  background: #117a8b;
-  border-color: #117a8b;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(23, 162, 184, 0.4);
-}
-
-.btn-erro404-secundario {
-  color: #17a2b8;
-  background: transparent;
-  border: 2px solid #17a2b8;
-}
-
-.btn-erro404-secundario:hover {
-  color: #fff;
-  background: #17a2b8;
-  transform: translateY(-2px);
-}
-
-/* ==========================================================
-   hero.css — seção principal da home
-   ========================================================== */
-
-.hero-background {
-    background-color: #131B2E;
-    background-image: url("../img/lojaAbcs.jpg");
-    background-size: cover;
-    background-position: 0% 0%;
-}
-
+/* ---------- Banner (o logo já faz parte da foto) ---------- */
 #gradient {
-    padding: 0px;
-    margin: 0px;
-}
-
-.hero {
     position: relative;
-    min-height: calc(100vh - 70px);
     display: flex;
     align-items: center;
+    min-height: calc(100vh - 100px);
+    margin: 0;
+    padding: 0;
     font-family: 'Montserrat', Arial, sans-serif;
-    margin-bottom: 0;
+    background: #0a1123 url("../img/lojaAbcs.jpeg") right center / cover no-repeat;
 }
+#gradient::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,17,35,.92), rgba(10,17,35,.6) 50%, rgba(10,17,35,.05)); }
+#gradient .container { position: relative; z-index: 1; width: 100%; }
+.hero-content { max-width: 620px; padding: 56px 15px; }
+.hero-title { margin: 0 0 20px; color: #fff; font-size: clamp(1.8rem, 3.4vw, 3.2rem); font-weight: 700; line-height: 1.2; }
+.hero-subtitle { margin: 0 0 30px; padding-left: 12px; border-left: 3px solid #3ec6f0; color: #cfd8ea; font-size: 1rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn-hero { display: inline-block; padding: 13px 28px; border-radius: 8px; font-size: .9rem; font-weight: 600; text-align: center; text-decoration: none; transition: transform .2s, background .2s; }
+.btn-hero:hover { text-decoration: none; transform: translateY(-2px); }
+.btn-hero-primary, .btn-hero-primary:hover { color: #fff; background: linear-gradient(90deg, #1e5bd8, #3ec6f0); }
+.btn-hero-outline { color: #fff; border: 1px solid rgba(255,255,255,.8); }
+.btn-hero-outline:hover { color: #fff; background: rgba(255,255,255,.1); }
 
-/* overlay escuro, mais forte do lado do texto */
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg,
-        rgba(10, 17, 35, 0.92) 0%,
-        rgba(10, 17, 35, 0.65) 55%,
-        rgba(10, 17, 35, 0.35) 100%);
-}
+/* ---------- Página 404 ---------- */
+#pagina404 { padding: 40px 15px; }
+.erro404 { max-width: 600px; margin: 0 auto; padding: 45px 30px 40px; background: #fff; border-top: 6px solid #17a2b8; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,.1); animation: erro404-entrada .5s ease-out; }
+.erro404-icone { width: 80px; height: 80px; margin: 0 auto 10px; line-height: 80px; font-size: 42px; color: #fff; background: #17a2b8; border-radius: 50%; animation: erro404-pulso 2.5s ease-in-out infinite; }
+.erro404-codigo { margin: 10px 0 0; font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: 4px; color: #17a2b8; }
+.erro404-titulo { margin: 10px 0 15px; font-size: 24px; font-weight: 600; color: #333; }
+.erro404-texto { margin-bottom: 25px; font-size: 16px; color: #6c757d; }
+.erro404-busca { display: flex; max-width: 420px; margin: 0 auto 25px; border: 2px solid #17a2b8; border-radius: 50px; overflow: hidden; }
+.erro404-busca input { flex: 1; padding: 10px 18px; border: 0; outline: none; font-size: 15px; }
+.erro404-busca button { padding: 0 20px; border: 0; cursor: pointer; color: #fff; background: #17a2b8; transition: background .2s; }
+.erro404-busca button:hover { background: #117a8b; }
+.erro404-acoes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.btn-erro404 { display: inline-block; padding: 11px 24px; font-weight: 600; text-decoration: none !important; border-radius: 50px; transition: all .2s; }
+.btn-erro404 i { margin-right: 6px; }
+.btn-erro404-primario { color: #fff; background: #17a2b8; border: 2px solid #17a2b8; }
+.btn-erro404-primario:hover { color: #fff; background: #117a8b; border-color: #117a8b; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(23,162,184,.4); }
+.btn-erro404-secundario { color: #17a2b8; background: transparent; border: 2px solid #17a2b8; }
+.btn-erro404-secundario:hover { color: #fff; background: #17a2b8; transform: translateY(-2px); }
 
-.hero .container {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-}
-
-.hero-row {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 5rem;
-}
-
-/* o Bootstrap 3 injeta pseudo-elementos no .row que atrapalham o flex */
-.hero-row::before,
-.hero-row::after {
-    display: none;
-}
-
-.hero-title {
-    color: #fff;
-    font-weight: 700;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    line-height: 1.2;
-    margin: 0 0 20px;
-}
-
-.hero-subtitle {
-    color: #cfd8ea;
-    font-size: 0.95rem;
-    margin: 0 0 30px;
-    padding-left: 12px;
-    border-left: 3px solid #1e5bd8;
-}
-
-.hero-cta {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-}
-
-.btn-hero {
-    display: inline-block;
-    padding: 12px 28px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-}
-
-.btn-hero:hover {
-    text-decoration: none;
-    transform: translateY(-2px);
-}
-
-.btn-hero-primary {
-    color: #fff;
-    background: linear-gradient(90deg, #1e5bd8, #3ec6f0);
-}
-
-.btn-hero-primary:hover {
-    color: #fff;
-    box-shadow: 0 6px 20px rgba(62, 198, 240, 0.35);
-}
-
-.btn-hero-outline {
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    background: transparent;
-}
-
-.btn-hero-outline:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.hero-logo-wrap {
-    text-align: center;
-}
-
-.hero-logo {
-    width: 100%;
-    max-width: 420px;
-}
-
-/* tablet / mobile: empilha e centraliza */
-@media (max-width: 991px) {
-    .hero-row {
-        display: block;
-        padding: 60px 0;
-        text-align: center;
-    }
-    .hero-subtitle {
-        border-left: 0;
-        padding-left: 0;
-    }
-    .hero-cta {
-        justify-content: center;
-    }
-    .hero-logo-wrap {
-        margin-top: 40px;
-    }
-    .hero-logo {
-        max-width: 260px;
-    }
-}
-
-/* Animações */
 @keyframes erro404-entrada {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes erro404-pulso {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(23, 162, 184, 0.5); }
-  50%      { box-shadow: 0 0 0 15px rgba(23, 162, 184, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(23,162,184,.5); }
+    50% { box-shadow: 0 0 0 15px rgba(23,162,184,0); }
 }
 
-/* ==========================================================
-   Responsivo
-   ========================================================== */
-
+/* ---------- Responsivo ---------- */
 @media (max-width: 991px) {
-    .expertise-grid,
-    .porque-grid {
-        grid-template-columns: 1fr;
-        gap: 48px;
-    }
+    .expertise-grid, .porque-grid { grid-template-columns: 1fr; gap: 48px; }
+    .servicos-grid { grid-template-columns: 1fr 1fr; }
+    .servico-card-destaque { grid-template-columns: 1fr; padding: 28px; }
 
-    .servicos-grid {
-        grid-template-columns: 1fr 1fr;
+    /* banner: recorte do logo em cima, texto embaixo */
+       /* banner: texto em cima, logo centralizado embaixo */
+    #gradient { display: block; min-height: 0; background: #0a1123; }
+    #gradient::before { display: none; }
+    #gradient::after {
+        content: "";
+        display: block;
+        width: 100%;
+        max-width: 560px;
+        aspect-ratio: 4 / 3;
+        margin: 0 auto;
+        background: url("../img/lojaAbcs.jpeg") 100% 50% / auto 130% no-repeat;
+        -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%);
+        mask-image: linear-gradient(180deg, transparent, #000 22%);
     }
-
-    .servico-card-destaque {
-        grid-template-columns: 1fr;
-        padding: 28px;
-    }
-}
-
-/* ---------- Hero no celular: foto em cima, texto embaixo ---------- */
-@media (max-width: 991px) {
-    .hero-background {
-        background-position: 55% center; /* 0% = esquerda, 100% = direita */
-    }
-
-    .hero {
-        align-items: flex-end; /* empurra o texto para baixo */
-    }
-
-    /* degradê vertical: foto clara em cima, escura embaixo onde fica o texto */
-    .hero::before {
-        background: linear-gradient(180deg,
-            rgba(10, 17, 35, 0.10) 0%,
-            rgba(10, 17, 35, 0.35) 35%,
-            rgba(10, 17, 35, 0.92) 70%,
-            rgba(10, 17, 35, 0.97) 100%);
-    }
-
-    .hero-row {
-        padding: 40px 0 48px;
-    }
+    .hero-content { margin: 0 auto; padding: 48px 15px 16px; text-align: center; }
+    .hero-subtitle { padding-left: 0; border-left: 0; }
+    .hero-cta { flex-direction: column; max-width: 320px; margin: 0 auto; }
 }
 
 @media (max-width: 767px) {
-    .home-sec {
-        padding: 56px 0;
-    }
-
-    .sec-heading {
-        font-size: 1.6rem;
-    }
-
-    .sec-sub {
-        margin-bottom: 32px;
-    }
-
-    .servicos-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .sec-badge {
-        right: 12px;
-    }
-
-    .expertise-img {
-        min-height: 260px;
-    }
-
-    .cta-box h2 {
-        font-size: 1.5rem;
-    }
+    .home-sec { padding: 56px 0; }
+    .sec-heading { font-size: 1.6rem; }
+    .sec-sub { margin-bottom: 32px; }
+    .servicos-grid { grid-template-columns: 1fr; }
+    .sec-badge { right: 12px; }
+    .expertise-img { min-height: 260px; }
+    .cta-box h2 { font-size: 1.5rem; }
 }
 
-/* Mobile pequeno (404) */
 @media (max-width: 480px) {
-  .erro404 { padding: 30px 18px; }
-  .erro404-codigo { font-size: 72px; }
-  .erro404-titulo { font-size: 20px; }
-  .btn-erro404 { width: 100%; }
+    .erro404 { padding: 30px 18px; }
+    .erro404-codigo { font-size: 72px; }
+    .erro404-titulo { font-size: 20px; }
+    .btn-erro404 { width: 100%; }
 }
