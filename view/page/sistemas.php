@@ -119,11 +119,10 @@ $sistemas = [
 $heroImagens = [
     ['arquivo' => 'TotemdePagamentoABCSPayNeon2.png',    'alt' => 'Totem de autoatendimento ABCS Pay'],
     ['arquivo' => 'LogoPremiumGrande.png',               'alt' => 'Sistemas ABCS em uso'],
-    ['arquivo' => 'logoMosaico.png',                     'alt' => 'Sistemas ABCS em uso'],
-    ['arquivo' => 'logoNFe.png',                         'alt' => 'Sistemas ABCS em uso'],
-    ['arquivo' => 'logoNFCe.png',                        'alt' => 'Sistemas ABCS em uso'],
-    ['arquivo' => 'logoCTe.png',                         'alt' => 'Sistemas ABCS em uso'],
-    ['arquivo' => 'logoMDFe.png',                        'alt' => 'Sistemas ABCS em uso'],
+    ['arquivo' => 'TotemdePagamentoABCSPayNeon2.png',    'alt' => 'Totem de autoatendimento ABCS Pay'],
+    ['arquivo' => 'LogoPremiumGrande.png',               'alt' => 'Sistemas ABCS em uso'],
+    ['arquivo' => 'TotemdePagamentoABCSPayNeon2.png',    'alt' => 'Totem de autoatendimento ABCS Pay'],
+    ['arquivo' => 'LogoPremiumGrande.png',               'alt' => 'Sistemas ABCS em uso']
 ];
 
 $heroSlides = [];
