@@ -156,7 +156,7 @@
                     <div class="porque-imgs" role="img" aria-label="Fotos dos diferenciais da ABCS">
                         <div class="porque-img is-active" style="background-image:url('/img/lojaAbcs.jpg')"></div>
                         <div class="porque-img" style="background-image:url('/img/lojaAbcs2.jpg')"></div>
-                        <div class="porque-img" style="background-image:url('/img/lojaAbcs.jpg')"></div>
+                        <div class="porque-img" style="background-image:url('/img/SuporteTecnico24h.png')"></div>
                         <div class="porque-img" style="background-image:url('/img/lojaAbcs2.jpg')"></div>
                         <div class="porque-img" style="background-image:url('/img/lojaAbcs.jpg')"></div>
                     </div>

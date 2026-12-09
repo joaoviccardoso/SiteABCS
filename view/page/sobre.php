@@ -1,16 +1,13 @@
-
 <section class="sobre-hero" id="sobre">
   <div class="sobre__wrap sobre-hero__grid">
-    <div data-aos="fade-up-right">
+    <div class="sobre-hero__texto" data-aos="fade-up-right">
       <h1>Sobre a ABCS Informática & Sistemas</h1>
       <p>Há mais de 30 anos trabalhando com informática e serviços de tecnologia.</p>
-    </div>
 
-    <div class="sobre-hero__foto" data-aos="fade-up-left">
-      <img
-        src="/img/lojaAbcs2.jpg"
-        alt="Escritório da ABCS Informática & Sistemas"
-      />
+      <!-- Logo: aparece só no celular -->
+      <div class="sobre-hero__logo">
+        <img src="/img/logo-abcs.png" alt="ABCS Informática & Sistemas" />
+      </div>
     </div>
   </div>
 </section>
@@ -37,17 +34,14 @@
       </p>
 
       <div class="sobre-traj__stats">
-
         <div>
           <strong>30+</strong>
           <span>anos de história</span>
         </div>
-
         <div>
           <strong>24h</strong>
           <span>suporte quando você precisar</span>
         </div>
-
       </div>
     </div>
 
@@ -70,7 +64,13 @@
     <div class="sobre-cards__grid" data-aos="zoom-in-up">
 
       <article class="sobre-card">
-        <div class="sobre-card__ico" aria-hidden="true">💻</div>
+        <div class="sobre-card__ico" aria-hidden="true">
+          <!-- Monitor -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="13" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
         <h3>Sistemas</h3>
         <p>
           Sistemas de gestão para comércio, alimentação, hotéis,
@@ -79,7 +79,13 @@
       </article>
 
       <article class="sobre-card">
-        <div class="sobre-card__ico" aria-hidden="true">🛠️</div>
+        <div class="sobre-card__ico" aria-hidden="true">
+          <!-- Chave inglesa -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4a4 4 0 0 0-2-2z"/>
+            <path d="M14.7 6.3a4 4 0 0 1 5.3-1.6l-2.6 2.6 .7 2 2 .7 2.6-2.6a4 4 0 0 1-1.6 5.3"/>
+          </svg>
+        </div>
         <h3>Serviços técnicos</h3>
         <p>
           Suporte técnico, manutenção, antivírus e certificado digital
@@ -88,7 +94,14 @@
       </article>
 
       <article class="sobre-card">
-        <div class="sobre-card__ico" aria-hidden="true">🛒</div>
+        <div class="sobre-card__ico" aria-hidden="true">
+          <!-- Carrinho -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.5L21.5 8H6"/>
+          </svg>
+        </div>
         <h3>Loja</h3>
         <p>
           Produtos e insumos de informática e escritório
@@ -97,7 +110,14 @@
       </article>
 
       <article class="sobre-card">
-        <div class="sobre-card__ico" aria-hidden="true">🖨️</div>
+        <div class="sobre-card__ico" aria-hidden="true">
+          <!-- Impressora -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9V3h12v6"/>
+            <rect x="3" y="9" width="18" height="9" rx="2"/>
+            <rect x="7" y="14" width="10" height="7" rx="1"/>
+          </svg>
+        </div>
         <h3>Aluguel</h3>
         <p>
           Locação de equipamentos, impressoras térmicas
@@ -106,7 +126,13 @@
       </article>
 
       <article class="sobre-card">
-        <div class="sobre-card__ico" aria-hidden="true">📊</div>
+        <div class="sobre-card__ico" aria-hidden="true">
+          <!-- Gráfico -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <path d="M7 15v3M12 10v8M17 6v12"/>
+          </svg>
+        </div>
         <h3>Consultoria</h3>
         <p>
           Consultoria em marketing, processos e operações
@@ -150,10 +176,15 @@
     <div class="sobre-cards__grid" data-aos="zoom-in-up">
 
       <article class="sobre-card">
-        <div class="sobre-card__ico" aria-hidden="true">🚀</div>
-
+        <div class="sobre-card__ico" aria-hidden="true">
+          <!-- Foguete -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/>
+            <path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/>
+            <path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>
+          </svg>
+        </div>
         <h3>Missão</h3>
-
         <p>
           Simplificar a gestão, otimizar processos e aumentar a eficiência
           dos negócios através de soluções tecnológicas modernas,
@@ -162,10 +193,14 @@
       </article>
 
       <article class="sobre-card">
-        <div class="sobre-card__ico" aria-hidden="true">👁️</div>
-
+        <div class="sobre-card__ico" aria-hidden="true">
+          <!-- Olho -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
         <h3>Visão</h3>
-
         <p>
           Ser a principal referência em soluções tecnológicas para
           pequenas e médias empresas, reconhecida pela excelência
@@ -174,10 +209,14 @@
       </article>
 
       <article class="sobre-card sobre-card--escuro">
-        <div class="sobre-card__ico" aria-hidden="true">🛡️</div>
-
+        <div class="sobre-card__ico" aria-hidden="true">
+          <!-- Escudo -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
         <h3>Valores</h3>
-
         <ul>
           <li><strong>Relacionamento:</strong> o cliente no centro de tudo.</li>
           <li><strong>Agilidade:</strong> soluções rápidas e eficientes.</li>
@@ -204,7 +243,6 @@
     </p>
 
     <div class="sobre-cta__acoes">
-
       <a
         href="https://wa.me/SEUNUMERO"
         class="sobre-btn sobre-btn--azul"
@@ -214,13 +252,10 @@
         Falar no WhatsApp
       </a>
 
-      <a
-        href="/sistemas"
-        class="sobre-btn sobre-btn--borda"
-      >
+      <a href="/sistemas" class="sobre-btn sobre-btn--borda">
         Ver os sistemas
       </a>
-
     </div>
+
   </div>
 </section>

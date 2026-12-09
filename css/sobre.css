@@ -14,13 +14,41 @@
 /* Container: menos espaço lateral */
 .sobre__wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 20px}
 
-/* Hero */
-.sobre-hero{background:var(--sobre-fundo);padding:56px 0}
-.sobre-hero__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
-.sobre-hero h1{font-size:clamp(32px,5vw,44px);font-weight:700;line-height:1.1;margin:0 0 18px; color: #0f1b3d;}
-.sobre-hero p{color:var(--sobre-suave);max-width:46ch}
-.sobre-hero__foto{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#7e92b5;box-shadow:0 20px 40px rgba(0,0,102,.18)}
-.sobre-hero__foto img{width:100%;height:100%;object-fit:cover;display:block}
+/* Hero com imagem de fundo */
+.sobre-hero{
+  position:relative;
+  min-height:480px;
+  display:flex;
+  align-items:center;
+  padding:80px 0;
+  background-color:#0b4fb3;
+  background-image:url("/img/FachadaAzuldaABCSInformatica.png");
+  background-size:cover;
+  background-position:center right;
+  background-repeat:no-repeat;
+  overflow:hidden;
+}
+/* Degradê por cima da foto para o texto ficar legível */
+.sobre-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(10,25,60,.78) 0%,rgba(10,25,60,.45) 45%,rgba(10,25,60,0) 75%);
+  pointer-events:none;
+}
+.sobre-hero__grid{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:1fr;
+  align-items:center;
+}
+.sobre-hero__texto{max-width:560px}
+.sobre-hero h1{font-size:clamp(32px,5vw,44px);font-weight:700;line-height:1.1;margin:0 0 18px;color:#fff}
+.sobre-hero p{color:rgba(255,255,255,.88);max-width:46ch;font-size:16px;margin:0}
+
+/* Logo: escondida no desktop, aparece no celular */
+.sobre-hero__logo{display:none}
 
 /* Trajetória (fundo branco) */
 .sobre-traj{background:#fff;padding:56px 0}
@@ -37,12 +65,22 @@
 .sobre-cards{background:var(--sobre-fundo);padding:56px 0}
 .sobre-cards__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .sobre-card{border:1px solid var(--sobre-borda);border-radius:12px;padding:28px;background:#fff}
-.sobre-card__ico{width:40px;height:40px;border-radius:10px;background:#e6edff;display:grid;place-items:center;margin-bottom:16px}
+
+/* Ícones de uma cor só (SVG) */
+.sobre-card__ico{
+  width:44px;height:44px;border-radius:12px;
+  background:#e6edff;
+  color:var(--sobre-azul);
+  display:grid;place-items:center;
+  margin-bottom:16px;
+}
+.sobre-card__ico svg{width:22px;height:22px;display:block}
+
 .sobre-card h3{font-size:20px;margin-bottom:8px;color:var(--sobre-marinho)}
 .sobre-card p{color:var(--sobre-suave);font-size:14px;margin:0}
 .sobre-card--escuro{background:var(--sobre-marinho);border-color:var(--sobre-marinho)}
 .sobre-card--escuro h3{color:#fff}
-.sobre-card--escuro .sobre-card__ico{background:var(--sobre-azul)}
+.sobre-card--escuro .sobre-card__ico{background:var(--sobre-azul);color:#fff}
 .sobre-card--escuro ul{list-style:none;display:grid;gap:10px;font-size:14px;padding:0;margin:0;color:#fff}
 .sobre-card--escuro li::before{content:"✓";color:#8fb0ff;margin-right:10px}
 
@@ -59,8 +97,31 @@
 
 @media(max-width:820px){
   .sobre__wrap{padding:0 16px}
-  .sobre-hero,.sobre-traj,.sobre-cards,.sobre-cta{padding-top:40px;padding-bottom:40px}
-  .sobre-hero__grid,.sobre-traj__grid,.sobre-cards__grid{grid-template-columns:1fr}
-  .sobre-hero h1{font-size:32px}
+  .sobre-traj,.sobre-cards,.sobre-cta{padding-top:40px;padding-bottom:40px}
+  .sobre-traj__grid,.sobre-cards__grid{grid-template-columns:1fr}
   .sobre-cta h2{font-size:26px}
+
+  /* Hero no celular */
+  .sobre-hero{
+    min-height:auto;
+    padding:56px 0 48px;
+    background-position:70% center;
+  }
+  .sobre-hero::before{
+    background:linear-gradient(180deg,rgba(10,25,60,.82) 0%,rgba(10,25,60,.7) 100%);
+  }
+  .sobre-hero h1{font-size:32px}
+
+  /* Logo abaixo do texto */
+  .sobre-hero__logo{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:28px;
+    padding:12px 18px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 10px 24px rgba(0,0,0,.25);
+  }
+  .sobre-hero__logo img{display:block;height:44px;width:auto}
 }

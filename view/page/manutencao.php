@@ -87,7 +87,7 @@ $servicos = [
             </div>
 
             <div class="mnt-servicos__img" data-aos="zoom-in-left">
-                <img src="<?= $dot ?>/img/imgManutencao.png" alt="Técnico realizando manutenção em placa de computador" loading="lazy">
+                <img src="<?= $dot ?>/img/TecnicoEmManutencaoDeNotebookDell.png" alt="Técnico realizando manutenção em placa de computador" loading="lazy">
             </div>
         </div>
     </section>

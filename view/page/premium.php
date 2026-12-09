@@ -4,7 +4,7 @@
 $dot = isset($dot) ? $dot : '';
 
 // Caminho da imagem relativo à raiz pública do site (pasta onde fica "img/")
-$logo_rel = '/img/LogoPremiumGrande.png';
+$logo_rel = '/img/Premium-avatar-quadrado-azul-verde.png';
 
 // Raiz no disco
 $raiz = dirname(__DIR__, 2);
