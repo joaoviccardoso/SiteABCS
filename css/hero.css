@@ -18,7 +18,7 @@
 .sec-expertise { background: #fff; }
 .expertise-grid, .porque-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .expertise-media, .porque-media { position: relative; }
-.expertise-img { min-height: 340px; border-radius: 16px; background: #d9e2e1 url("../img/expertiseimg.png") center/cover no-repeat; }
+.expertise-img { min-height: 340px; border-radius: 16px; background: #d9e2e1 url("../img/solucoesabcs.png") center 15% / cover no-repeat; }
 .expertise-text p { margin: 0 0 20px; color: #4b5563; font-size: .95rem; line-height: 1.8; }
 
 /* ---------- Serviços ---------- */
