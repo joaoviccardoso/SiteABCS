@@ -61,6 +61,15 @@
 .sobre-traj__stats strong{display:block;font-size:28px;color:var(--sobre-azul)}
 .sobre-traj__stats span{font-size:13px;color:var(--sobre-suave)}
 
+/* Foto da equipe: na coluna da esquerda, abaixo do título (inteira, sem cortes) */
+.sobre-equipe__foto{margin:24px 0 0}
+.sobre-equipe__foto img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:12px;
+}
+
 /* Missão / Visão / Valores (fundo claro, cards brancos) */
 .sobre-cards{background:var(--sobre-fundo);padding:56px 0}
 .sobre-cards__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}

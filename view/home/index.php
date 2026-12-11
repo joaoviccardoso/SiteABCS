@@ -154,11 +154,11 @@
             <div class="porque-grid">
                 <div class="porque-media" data-aos="fade-right">
                     <div class="porque-imgs" role="img" aria-label="Fotos dos diferenciais da ABCS">
-                        <div class="porque-img is-active" style="background-image:url('/img/SolucaoParaSeuSegmento.jpg')"></div>
+                        <div class="porque-img is-active" style="background-image:url('/img/solucaoParaSeu.jfif')"></div>
                         <div class="porque-img" style="background-image:url('/img/ImagemTreinamento.jpg')"></div>
                         <div class="porque-img" style="background-image:url('/img/SuporteTecnico24h.png')"></div>
                         <div class="porque-img" style="background-image:url('/img/atendimento.jpg')"></div>
-                        <div class="porque-img" style="background-image:url('/img/ConsultoriaEmMarketing.jpg')"></div>
+                        <div class="porque-img" style="background-image:url('/img/mkt.png')"></div>
                     </div>
                     <div class="sec-badge">
                         <strong>24h</strong>

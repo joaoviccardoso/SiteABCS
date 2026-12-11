@@ -151,6 +151,11 @@
     <div>
       <p class="sobre-traj__eyebrow">Quem faz acontecer</p>
       <h2>Nossa equipe</h2>
+
+      <figure class="sobre-equipe__foto">
+       <img src="/img/TimeAbcs.jpg" alt="Equipe da ABCS Informática" loading="lazy"
+       style="display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;object-position:center 30%;border-radius:12px">
+      </figure>
     </div>
 
     <div>
