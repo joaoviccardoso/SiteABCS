@@ -244,7 +244,7 @@
 
     <div class="sobre-cta__acoes">
       <a
-        href="https://wa.me/SEUNUMERO"
+        href="https://wa.me/1938661100?text=Olá!%20Gostaria%20de%20conhecer%20melhor%20os%20sistemas%20da%20ABCS%20Informática."
         class="sobre-btn sobre-btn--azul"
         target="_blank"
         rel="noopener noreferrer"
