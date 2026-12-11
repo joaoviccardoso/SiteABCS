@@ -117,12 +117,12 @@ $sistemas = [
 // Para adicionar outra foto, basta incluir mais uma linha aqui e colocar o arquivo em /img.
 // Arquivos que não existirem na pasta são ignorados automaticamente.
 $heroImagens = [
-    ['arquivo' => 'TotemdePagamentoABCSPayNeon2.png',    'alt' => 'Totem de autoatendimento ABCS Pay'],
-    ['arquivo' => 'LogoPremiumGrande.png',               'alt' => 'Sistemas ABCS em uso'],
-    ['arquivo' => 'TotemdePagamentoABCSPayNeon2.png',    'alt' => 'Totem de autoatendimento ABCS Pay'],
-    ['arquivo' => 'LogoPremiumGrande.png',               'alt' => 'Sistemas ABCS em uso'],
-    ['arquivo' => 'TotemdePagamentoABCSPayNeon2.png',    'alt' => 'Totem de autoatendimento ABCS Pay'],
-    ['arquivo' => 'LogoPremiumGrande.png',               'alt' => 'Sistemas ABCS em uso']
+    ['arquivo' => '01-abcs-restaurantes.png',         'alt' => 'Restaurante'],
+    ['arquivo' => '02-abcs-pay.png',                  'alt' => 'Totem de autoatendimento ABCS Pay'],
+    ['arquivo' => '03-abcs-premium.png',              'alt' => 'Premium'],
+    ['arquivo' => '04-abcs-cte-mdfe.png',             'alt' => 'Sistemas MDFE em uso'],
+    ['arquivo' => '05-abcs-nfe.png',                  'alt' => 'Totem de autoatendimento ABCS Pay'],
+    ['arquivo' => '06-abcs-nfce.png',                 'alt' => 'Sistemas ABCS em uso']
 ];
 
 $heroSlides = [];
