@@ -4,10 +4,10 @@
       <h1>Sobre a ABCS Informática & Sistemas</h1>
       <p>Há mais de 30 anos trabalhando com informática e serviços de tecnologia.</p>
 
-      <!-- Logo: aparece só no celular -->
+      <!-- Logo: aparece só no celular 
       <div class="sobre-hero__logo">
         <img src="/img/logo-abcs.png" alt="ABCS Informática & Sistemas" />
-      </div>
+      </div>-->
     </div>
   </div>
 </section>

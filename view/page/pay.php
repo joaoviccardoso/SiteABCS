@@ -3,7 +3,7 @@
 // Usa o mesmo CSS do Premium (css/premium.css, escopo .prm).
 $dot = isset($dot) ? $dot : '';
 
-$logo_rel     = '/img/LogoPayGrande.png';   // ajuste para o caminho real
+$logo_rel     = '/img/TotemdePagamentoABCSPayNeon2.png';   // ajuste para o caminho real
 $raiz         = dirname(__DIR__, 2);
 $logo_arquivo = $raiz . $logo_rel;
 $tem_logo     = file_exists($logo_arquivo);
