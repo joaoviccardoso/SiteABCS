@@ -78,5 +78,11 @@ class pageController{
     include "view/page/privacidade.php";
     unset($layout);
   }
+  public function certificado()
+  {
+    $layout = new layoutModel('certificado', 'certificado, digital, segurança, abcs, sistemas', 'Certificado Digital : Nossa Solução de Certificação');
+    include "view/page/certificado.php";
+    unset($layout);
+  }
  
 }

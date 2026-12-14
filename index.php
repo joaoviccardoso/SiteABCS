@@ -174,6 +174,9 @@ break;*/
     case "privacidade":
         $page->privacidade();
         break;
+    case "certificado":
+        $page->certificado();
+        break;
 
     //Páginas de ajuda
     case "ajuda":

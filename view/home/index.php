@@ -113,7 +113,7 @@
                 <h2 class="sec-heading text-center">Outros serviços</h2>
                 <span class="sec-line"></span>
 
-                <div class="servicos-grid" data-aos="zoom-in-up">
+                <div class="servicos-grid grid-outros" data-aos="zoom-in-up">
                     <article class="servico-card" id="suporte">
                         <span class="servico-icon"><i class="fa fa-headphones" aria-hidden="true"></i></span>
                         <h3>Suporte 24h</h3>
@@ -128,19 +128,35 @@
                         <a class="sec-link sec-link-sm" href="./manutencao">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
                     </article>
 
-                    <article class="servico-card" id="seguranca">
+                    <a class="servico-card servico-card-link" id="seguranca" href="./certificado">
                         <span class="servico-icon"><i class="fa fa-shield" aria-hidden="true"></i></span>
                         <h3>Segurança e certificado</h3>
                         <p>Antivírus, adesão e renovação de certificado digital.</p>
-                        <a class="sec-link sec-link-sm" href="./contato">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
-                    </article>
+                        <span class="sec-link sec-link-sm">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></span>
+                    </a>
 
-                    <article class="servico-card" id="produtos">
+                    <a class="servico-card servico-card-link" id="produtos" href="./produtos-aluguel">
                         <span class="servico-icon"><i class="fa fa-print" aria-hidden="true"></i></span>
                         <h3>Produtos e aluguel</h3>
                         <p>Equipamentos, impressoras térmicas, totens, cartuchos e toners.</p>
+                        <span class="sec-link sec-link-sm">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></span>
+                    </a>
+
+                    <article class="servico-card" id="consultoria">
+                        <span class="servico-icon"><i class="fa fa-line-chart" aria-hidden="true"></i></span>
+                        <h3>Consultoria Estratégica</h3>
+                        <p>Análise da rotina e orientação para organizar processos e decidir os próximos passos.</p>
                         <a class="sec-link sec-link-sm" href="./contato">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
                     </article>
+
+                    <a class="servico-card servico-card-link servico-card-largo" id="sites" href="./sites-landing-pages">
+                        <span class="servico-icon"><i class="fa fa-laptop" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Desenvolvimento de Sites e Landing Pages</h3>
+                            <p>Páginas para apresentar sua empresa e gerar contatos, no computador e no celular.</p>
+                        </div>
+                        <span class="sec-link sec-link-sm">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></span>
+                    </a>
                 </div>
             </div>
         </section>
