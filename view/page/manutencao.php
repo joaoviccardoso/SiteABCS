@@ -38,14 +38,25 @@ $servicos = [
 
 /*Os arquivos ficam em img/galeria/. Os itens abaixo são exemplos: troque pelos reais. */
 $galeria = [
-    ['tipo' => 'imagem', 'arquivo' => 'novasPecas.jpg', 'titulo' => 'Montagem de PC Gamer',
-     'texto' => 'Organização de cabos e instalação de water cooler.', 'alt' => 'Interior de um PC Gamer montado'],
-    ['tipo' => 'imagem', 'arquivo' => 'ComputadorAzul.jpg', 'titulo' => 'Montagem de computador',
-     'texto' => 'Remoção de poeira e troca de pasta térmica.', 'alt' => 'Limpeza interna de um computador'],
-    ['tipo' => 'imagem', 'arquivo' => 'computadorVermelhorEhAzul.jpg', 'titulo' => 'Montagem de computador',
-     'texto' => 'Limpeza, ajuste e troca de peças.', 'alt' => 'Computador aberta durante a revisão'],
-    ['tipo' => 'imagem', 'arquivo' => 'computadorVermelhorEhAzul.jpg', 'titulo' => 'Montagem de computador',
-     'texto' => 'Limpeza, ajuste e troca de peças.', 'alt' => 'Computador aberta durante a revisão'],
+    ['tipo' => 'imagem', 'arquivo' => 'novasPecas.jpg',
+     'titulo' => 'Instalação de novas peças',
+     'texto'  => 'Troca e instalação de componentes para renovar o desempenho do computador.',
+     'alt'    => 'Computador aberto com novas peças instaladas'],
+
+    ['tipo' => 'imagem', 'arquivo' => 'ComputadorAzul.jpg',
+     'titulo' => 'Montagem de computador azul',
+     'texto'  => 'Montagem personalizada, com peças bem encaixadas e cabos organizados.',
+     'alt'    => 'Computador azul montado pela equipe'],
+
+    ['tipo' => 'imagem', 'arquivo' => 'ImpressoraFuncionando.jpg',
+     'titulo' => 'Impressora funcionando',
+     'texto'  => 'Equipamento revisado, testado e entregue em pleno funcionamento.',
+     'alt'    => 'Impressora em funcionamento após a manutenção'],
+
+    ['tipo' => 'imagem', 'arquivo' => 'PCBranco.jpg',
+     'titulo' => 'Montagem de PC branco',
+     'texto'  => 'Computador montado com gabinete branco, peças ajustadas e acabamento limpo.',
+     'alt'    => 'Computador com gabinete branco montado'],
 ];
 ?>
 
