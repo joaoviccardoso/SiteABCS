@@ -180,6 +180,9 @@ break;*/
     case "produtosEhAluguel":
         $page->produtosEhAluguel();
         break;
+    case "sites":
+        $page->sites();
+        break;
 
     //Páginas de ajuda
     case "ajuda":

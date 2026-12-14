@@ -90,4 +90,10 @@ class pageController{
     include "view/page/produtosEhAluguel.php";
     unset($layout);
   }
+  public function sites()
+  {
+    $layout = new layoutModel('sites', 'sites, web, abcs, sistemas', 'Sites : Nossa Solução para a Criação de Sites');
+    include "view/page/sites.php";
+    unset($layout);
+  }
 }

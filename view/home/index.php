@@ -149,7 +149,7 @@
                         <a class="sec-link sec-link-sm" href="./contato">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
                     </article>
 
-                    <a class="servico-card servico-card-link servico-card-largo" id="sites" href="./sites-landing-pages">
+                    <a class="servico-card servico-card-link servico-card-largo" id="sites" href="./sites">
                         <span class="servico-icon"><i class="fa fa-laptop" aria-hidden="true"></i></span>
                         <div>
                             <h3>Desenvolvimento de Sites e Landing Pages</h3>

@@ -160,14 +160,15 @@
 
     <div>
       <p>
-        Contamos com profissionais e áreas especializadas em suporte
-        técnico, manutenção, desenvolvimento de sistemas e marketing
-        estratégico.
+        Nossa equipe é formada por profissionais de diferentes áreas, especializados em suporte técnico, manutenção de equipamentos, desenvolvimento de sistemas e marketing estratégico.
       </p>
 
       <p>
-        Trabalhamos de forma integrada para oferecer soluções eficientes,
-        atendimento próximo e o suporte que sua empresa precisa.
+        Cada área contribui com seus conhecimentos e experiências para oferecer soluções completas, desde o atendimento e suporte do dia a dia até o desenvolvimento de novas tecnologias e estratégias para o crescimento dos nossos clientes.
+      </p>
+
+      <p>
+        Trabalhamos de forma integrada, valorizando o relacionamento próximo, a qualidade dos serviços e o compromisso em entender e atender às necessidades de cada empresa.
       </p>
     </div>
 
