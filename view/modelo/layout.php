@@ -608,6 +608,7 @@
   crossorigin="anonymous"></script>
 <!-- AOS (animações ao rolar) -->
 <script defer src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="<?= $dot ?>/js/manutencao-carrossel.js" defer></script>
 
 <!-- ===================== CARROSSEL "POR QUE ESCOLHER A ABCS" ===================== -->
 <script>

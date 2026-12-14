@@ -35,6 +35,18 @@ $servicos = [
         'texto'  => 'Instalamos SSD, memória RAM e outras peças para melhorar o desempenho do computador. Antes da troca, avaliamos o que faz sentido para o equipamento e para o seu uso.',
     ],
 ];
+
+/*Os arquivos ficam em img/galeria/. Os itens abaixo são exemplos: troque pelos reais. */
+$galeria = [
+    ['tipo' => 'imagem', 'arquivo' => 'pc-gamer-01.jpg', 'titulo' => 'Montagem de PC Gamer',
+     'texto' => 'Organização de cabos e instalação de water cooler.', 'alt' => 'Interior de um PC Gamer montado'],
+    ['tipo' => 'video', 'arquivo' => 'montagem-01.mp4', 'capa' => 'montagem-01-capa.jpg', 'titulo' => 'PC Gamer em funcionamento',
+     'texto' => 'Teste final depois da montagem.'],
+    ['tipo' => 'imagem', 'arquivo' => 'limpeza-01.jpg', 'titulo' => 'Limpeza preventiva',
+     'texto' => 'Remoção de poeira e troca de pasta térmica.', 'alt' => 'Limpeza interna de um computador'],
+    ['tipo' => 'imagem', 'arquivo' => 'impressora-01.jpg', 'titulo' => 'Revisão de impressora',
+     'texto' => 'Limpeza, ajuste e troca de peças.', 'alt' => 'Impressora aberta durante a revisão'],
+];
 ?>
 
 <main class="mnt">
@@ -88,6 +100,48 @@ $servicos = [
 
             <div class="mnt-servicos__img" data-aos="zoom-in-left">
                 <img src="<?= $dot ?>/img/TecnicoEmManutencaoDeNotebookDell.png" alt="Técnico realizando manutenção em placa de computador" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTE 2: cole entre a seção SERVIÇOS e a seção CTA -->
+    <!-- GALERIA -->
+    <section class="mnt-galeria" aria-labelledby="mnt-galeria-titulo">
+        <div class="mnt-container" data-aos="fade-up">
+            <h2 id="mnt-galeria-titulo">Trabalhos realizados</h2>
+            <p class="mnt-galeria__lead">Fotos e vídeos de manutenções e montagens feitas pela nossa equipe.</p>
+
+            <div class="mnt-carrossel" data-carrossel>
+                <div class="mnt-carrossel__area">
+                    <ul class="mnt-carrossel__trilho" tabindex="0" aria-label="Galeria de trabalhos">
+                        <?php foreach ($galeria as $g): ?>
+                            <li class="mnt-slide">
+                                <figure>
+                                    <div class="mnt-slide__midia">
+                                        <?php if ($g['tipo'] === 'video'): ?>
+                                            <video controls muted playsinline preload="none"
+                                                   poster="<?= $dot ?>/img/galeria/<?= htmlspecialchars($g['capa']) ?>"
+                                                   aria-label="<?= htmlspecialchars($g['titulo']) ?>">
+                                                <source src="<?= $dot ?>/img/galeria/<?= htmlspecialchars($g['arquivo']) ?>" type="video/mp4">
+                                            </video>
+                                        <?php else: ?>
+                                            <img src="<?= $dot ?>/img/galeria/<?= htmlspecialchars($g['arquivo']) ?>"
+                                                 alt="<?= htmlspecialchars($g['alt']) ?>" loading="lazy" draggable="false">
+                                        <?php endif; ?>
+                                    </div>
+                                    <figcaption>
+                                        <h3><?= htmlspecialchars($g['titulo']) ?></h3>
+                                        <p><?= htmlspecialchars($g['texto']) ?></p>
+                                    </figcaption>
+                                </figure>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+
+                    <button type="button" class="mnt-seta mnt-seta--ant" aria-label="Anterior"><i class="fa fa-chevron-left" aria-hidden="true"></i></button>
+                    <button type="button" class="mnt-seta mnt-seta--prox" aria-label="Próximo"><i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                </div>
+                <div class="mnt-dots"></div>
             </div>
         </div>
     </section>
