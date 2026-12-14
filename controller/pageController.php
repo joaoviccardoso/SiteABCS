@@ -84,5 +84,10 @@ class pageController{
     include "view/page/certificado.php";
     unset($layout);
   }
- 
+  public function produtosEhAluguel()
+  {
+    $layout = new layoutModel('produtosEhAluguel', 'produtos, aluguel, abcs, sistemas', 'Produtos e Aluguel : Nossa Solução para a Gestão de Produtos e Aluguéis');
+    include "view/page/produtosEhAluguel.php";
+    unset($layout);
+  }
 }

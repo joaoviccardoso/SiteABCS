@@ -177,6 +177,9 @@ break;*/
     case "certificado":
         $page->certificado();
         break;
+    case "produtosEhAluguel":
+        $page->produtosEhAluguel();
+        break;
 
     //Páginas de ajuda
     case "ajuda":

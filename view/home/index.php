@@ -135,7 +135,7 @@
                         <span class="sec-link sec-link-sm">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></span>
                     </a>
 
-                    <a class="servico-card servico-card-link" id="produtos" href="./produtos-aluguel">
+                    <a class="servico-card servico-card-link" id="produtos" href="./produtosEhAluguel">
                         <span class="servico-icon"><i class="fa fa-print" aria-hidden="true"></i></span>
                         <h3>Produtos e aluguel</h3>
                         <p>Equipamentos, impressoras térmicas, totens, cartuchos e toners.</p>
