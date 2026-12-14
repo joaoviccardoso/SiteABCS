@@ -125,7 +125,7 @@
                         <span class="servico-icon"><i class="fa fa-headphones" aria-hidden="true"></i></span>
                         <h3>Suporte 24h</h3>
                         <p>Atendimento para quando sua empresa precisar.</p>
-                        <a class="sec-link sec-link-sm" href="./contato/Suporte">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
+                        <a class="sec-link sec-link-sm" href="https://wa.me/551938661100?text=Ol%C3%A1!%20Acessei%20o%20site%20da%20ABCS%20Inform%C3%A1tica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20servi%C3%A7os." target="_blank" rel="noopener" class="btn-hero btn-hero-outline">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
                     </article>
 
                     <article class="servico-card" id="manutencao">
