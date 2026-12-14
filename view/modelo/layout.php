@@ -213,6 +213,7 @@
         ajustaRodape();
         observaRodape();   // CORREÇÃO: mantém o padding sempre sincronizado com o footer
         iniciarAOS();      // NOVO: inicia as animações de scroll
+        if (window.iniciarCarrosseis) iniciarCarrosseis(); 
         pre.classList.add('saindo');
 
         setTimeout(function () {

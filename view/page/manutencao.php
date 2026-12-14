@@ -38,14 +38,14 @@ $servicos = [
 
 /*Os arquivos ficam em img/galeria/. Os itens abaixo são exemplos: troque pelos reais. */
 $galeria = [
-    ['tipo' => 'imagem', 'arquivo' => 'pc-gamer-01.jpg', 'titulo' => 'Montagem de PC Gamer',
+    ['tipo' => 'imagem', 'arquivo' => 'novasPecas.jpg', 'titulo' => 'Montagem de PC Gamer',
      'texto' => 'Organização de cabos e instalação de water cooler.', 'alt' => 'Interior de um PC Gamer montado'],
-    ['tipo' => 'video', 'arquivo' => 'montagem-01.mp4', 'capa' => 'montagem-01-capa.jpg', 'titulo' => 'PC Gamer em funcionamento',
-     'texto' => 'Teste final depois da montagem.'],
-    ['tipo' => 'imagem', 'arquivo' => 'limpeza-01.jpg', 'titulo' => 'Limpeza preventiva',
+    ['tipo' => 'imagem', 'arquivo' => 'ComputadorAzul.jpg', 'titulo' => 'Montagem de computador',
      'texto' => 'Remoção de poeira e troca de pasta térmica.', 'alt' => 'Limpeza interna de um computador'],
-    ['tipo' => 'imagem', 'arquivo' => 'impressora-01.jpg', 'titulo' => 'Revisão de impressora',
-     'texto' => 'Limpeza, ajuste e troca de peças.', 'alt' => 'Impressora aberta durante a revisão'],
+    ['tipo' => 'imagem', 'arquivo' => 'computadorVermelhorEhAzul.jpg', 'titulo' => 'Montagem de computador',
+     'texto' => 'Limpeza, ajuste e troca de peças.', 'alt' => 'Computador aberta durante a revisão'],
+    ['tipo' => 'imagem', 'arquivo' => 'computadorVermelhorEhAzul.jpg', 'titulo' => 'Montagem de computador',
+     'texto' => 'Limpeza, ajuste e troca de peças.', 'alt' => 'Computador aberta durante a revisão'],
 ];
 ?>
 
