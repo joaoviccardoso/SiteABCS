@@ -49,36 +49,42 @@
                         <span class="servico-icon"><i class="fa fa-shopping-cart" aria-hidden="true"></i></span>
                         <h3>Comércio e pequenas empresas</h3>
                         <p>O ABCS Premium reúne estoque, compras, vendas, financeiro e ordens de serviço.</p>
+                        <a class="sec-link sec-link-sm" href="./premium">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
                     </article>
 
                     <article class="servico-card">
                         <span class="servico-icon"><i class="fa fa-cutlery" aria-hidden="true"></i></span>
                         <h3>Restaurantes, bares e lanchonetes</h3>
                         <p>O ABCS Restaurante controla mesas, pedidos e consumo.</p>
+                        <a class="sec-link sec-link-sm" href="./restaurante1">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
                     </article>
 
                     <article class="servico-card">
                         <span class="servico-icon"><i class="fa fa-bed" aria-hidden="true"></i></span>
                         <h3>Hotéis e motéis</h3>
                         <p>ABCS SysIn e ABCS Mosaico acompanham a ocupação e calculam estadia e consumo.</p>
+                        <a class="sec-link sec-link-sm" href="./mosaico">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
                     </article>
 
                     <article class="servico-card">
                         <span class="servico-icon"><i class="fa fa-leaf" aria-hidden="true"></i></span>
                         <h3>Fazendas e citricultores</h3>
                         <p>O ABCS Citrus organiza estoque, compras, vendas e finanças.</p>
+                        <a class="sec-link sec-link-sm" href="./citrus">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
                     </article>
 
                     <article class="servico-card">
                         <span class="servico-icon"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>
                         <h3>Emissão de notas</h3>
                         <p>NF-e e NFC-e.</p>
+                        <a class="sec-link sec-link-sm" href="./nfe">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
                     </article>
 
                     <article class="servico-card">
                         <span class="servico-icon"><i class="fa fa-truck" aria-hidden="true"></i></span>
                         <h3>Transportadoras</h3>
                         <p>CT-e e MDF-e.</p>
+                        <a class="sec-link sec-link-sm" href="./cte">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
                     </article>
 
                     <!-- ABCS Pay (card em destaque, ocupa a linha inteira) -->
@@ -88,6 +94,7 @@
                             <h3>ABCS Pay</h3>
                             <p class="pay-chamada">Autoatendimento para consultar e pagar contas</p>
                             <p>No totem ABCS Pay, o cliente resolve as pendências com o seu estabelecimento de forma rápida e prática.</p>
+                            <a class="sec-link sec-link-sm" href="./pay">Saiba mais <i class="fa fa-angle-right" aria-hidden="true"></i></a>
                         </div>
 
                         <div class="pay-detalhes">
