@@ -12,7 +12,8 @@ require_once "controller/pageController.php";
 require_once "controller/ajudaController.php";
 require_once "controller/restritoController.php";
 
-$pagina = explode('/', $_SERVER['REQUEST_URI']);
+$url = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$pagina = explode('/', $url);
 $home = new homeController();
 $function = new functionController();
 $api = new apiController();
