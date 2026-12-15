@@ -44,14 +44,14 @@ class emailModel
             $mail->isSMTP();
             $mail->Host       = 'smtp.gmail.com';
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'joao.viccardoso.silva@gmail.com';
-            $mail->Password   = 'wtrs fzbj fmrh levg'; // senha de app de 16 caracteres (mover para const/const.php)
+            $mail->Username   = 'naorespondaabcsinformaticaabcs@gmail.com';
+            $mail->Password   = 'xfou yddp bnva bwrv'; // senha de app de 16 caracteres (mover para const/const.php)
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS; // equivale a 'tls'
             $mail->Port       = 587;
             $mail->CharSet    = 'UTF-8';
 
             // From fixo (conta autenticada); o visitante fica no Reply-To
-            $mail->setFrom('joao.viccardoso.silva@gmail.com', 'Site ABCS Informática');
+            $mail->setFrom('naorespondaabcsinformaticaabcs@gmail.com', 'Site ABCS Informática');
             $mail->addAddress($destinatario, $nome);
             $mail->addReplyTo($remetente, $nome_remetente);
 
