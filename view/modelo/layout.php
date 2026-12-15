@@ -42,8 +42,8 @@
   </noscript>
 
   <noscript id="deferred-styles">
-      <link rel="stylesheet" type="text/css" href="<?php echo($dot);?>/minify "/>
-    </noscript>
+    <link rel="stylesheet" type="text/css" href="<?php echo($dot);?>/minify?v=2"/>
+  </noscript>
 
   <script defer>
       var loadDeferredStyles = function() {
