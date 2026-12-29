@@ -27,9 +27,9 @@ class pageController{
     include "view/page/mosaico.php";
     unset($layout);
   }
-  public function sat(){
-    $layout = new layoutModel('sat', 'SAT, NFCe, emissor de NFCe, motelaria, abcs, sistemas, sistemas para empresas', 'SAT : Emissão e Gerenciamento de Cupom SAT');  
-    include "view/page/sat.php";
+  public function nfce(){
+    $layout = new layoutModel('nfce', 'NFCe, emissor de NFCe, motelaria, abcs, sistemas, sistemas para empresas', 'NFCe : Emissão e Gerenciamento de Cupom NFCe');  
+    include "view/page/nfce.php"; 
     unset($layout);
   }
   public function sysin(){

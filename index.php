@@ -137,12 +137,13 @@ break;*/
         $page->mosaico();
         break;
 
+    case "nfce":
+        $page->nfce();
+        break;
     case "sat":
-        $page->sat();
-        break;
     case "abcssat":
-        $page->sat();
-        break;
+        header('Location: /nfce', true, 301);
+        exit;
 
     case "sysin":
         $page->sysin();
